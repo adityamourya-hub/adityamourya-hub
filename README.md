@@ -1,6 +1,6 @@
 # Aditya Mourya
 
-I study electronics at NSUT Delhi. I build event-driven systems and numerical models, and verify them against independent references.
+I study electronics and communications engineering at NSUT Delhi. I build digital designs, event-driven systems and numerical models, and verify them against independent references.
 
 ## Skills and tools
 
