@@ -45,7 +45,7 @@ The script fetches the dated archive and checks its SHA-256 before reading it.
 
 | Source | Where it helps |
 | :--- | :--- |
-| [Binance aggregate trades](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#compressedaggregate-trades-list) | The public archive gives me reproducible crypto trade replay, aggressor-side flow, and burst-rate measurements. A book feed is needed for spreads and resting liquidity. |
+| [Binance aggregate trades](https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#agg-trades) | The public archive gives me reproducible crypto trade replay, aggressor-side flow, and burst-rate measurements. A book feed is needed for spreads and resting liquidity. |
 | [Databento MBO](https://databento.com/docs/schemas/mbo) | For supported venues, order-level add, cancel, and execution messages let me rebuild the book and simulate queue position and passive fills. |
 | [OANDA v20 pricing](https://developer.oanda.com/rest-live-v20/pricing-ep/) | Timestamped broker bid/ask prices are useful for measuring the spreads a spot FX or XAU/USD strategy would see on that feed. The pricing stream is sampled. |
 | [FRED/ALFRED](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html) | Vintage data lets me align macro features with what was published at the time, avoiding look-ahead from later revisions. |
