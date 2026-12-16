@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind the revisit gap · Aditya Mourya</title>
+<meta name="description" content="A satellite can cross Assam on schedule and still tell us very little about the flood below.">
+<meta property="og:title" content="Mind the revisit gap · Aditya Mourya">
+<meta property="og:description" content="A satellite can cross Assam on schedule and still tell us very little about the flood below.">
+<meta name="theme-color" content="#1c3041">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Aditya Mourya</a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html" aria-current="page">Research</a><a href="experiments.html">Experiments</a><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="research.html">Research</a> <span>/</span> Modelling study</div><h1>Mind the revisit gap</h1><p class="lead">A satellite can cross Assam on schedule and still tell us very little about the flood below.</p><p>The clock of interest starts when the river peaks. From that instant, how long might a district wait for a useful image?</p>
+<p>The study models 11 satellites across 30 days and intersects their swaths with 2,839 locations. The figures below are the medians across those grid points for three response windows.</p>
+<form id="lab" class="lab" data-test="assam" hidden>
+<div class="controls"><label>Hours after peak<select name="hours"><option value="24">24 hours</option><option value="48" selected>48 hours</option><option value="72">72 hours</option></select></label><label>Cloudy optical passes<select name="cloud"><option value="0">Clear sky</option><option value="80" selected>80%</option><option value="90">90%</option></select></label></div>
+<div class="readout" aria-live="polite"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">Median estimated chance of at least one imaging opportunity. Radar group includes Sentinel-1C, Sentinel-1D and NISAR.</p></form>
+<h2>The optimistic assumption</h2>
+<p>If there are two optical passes and each is independently cloudy with probability 0.8, the chance of at least one clear view is 1 − 0.8², or 36%. A single weather system that persists across both visits breaks that independence. The calculation can overstate the value of a second pass.</p>
+<p>Radar avoids this particular cloud constraint. A scheduled opportunity still has to become an acquisition, a usable product and a delivered observation. The study stops at the opportunity.</p>
+<h2>Why the median is insufficient</h2>
+<p>At 48 hours the median estimate for the open radar group is 87%. In the same model, some locations wait through much longer gaps. A response plan needs to ask where those gaps occur and whom they leave waiting.</p>
+<p>The selector reads Table 3 of the accompanying report. It does not run an orbit propagator or query live weather.</p><div class="links"><a href="Assam-study.pdf">Full study (PDF)</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="energy.html">The pendulum that gains energy</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+</body></html>

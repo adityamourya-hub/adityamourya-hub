@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The pendulum that gains energy · Aditya Mourya</title>
+<meta name="description" content="A few lines of arithmetic can put a motor inside a frictionless oscillator.">
+<meta property="og:title" content="The pendulum that gains energy · Aditya Mourya">
+<meta property="og:description" content="A few lines of arithmetic can put a motor inside a frictionless oscillator.">
+<meta name="theme-color" content="#1c3041">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Aditya Mourya</a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Numerical experiment</div><h1>The pendulum that gains energy</h1><p class="lead">A few lines of arithmetic can put a motor inside a frictionless oscillator.</p><p>Take the small-angle pendulum with unit frequency. Let q be its displacement and p its velocity. The continuous system obeys q′ = p and p′ = −q. Start at q = 1, p = 0. The energy (q² + p²)/2 should stay at one half.</p>
+<form id="lab" class="lab" data-test="energy" hidden>
+<div class="controls"><label>Step size × 100 <output for="step">10</output><input id="step" name="step" type="range" min="1" max="25" step="1" value="10" data-unit=""></label><label>Integration steps <output for="steps">200</output><input id="steps" name="steps" type="range" min="10" max="1000" step="10" value="200" data-unit=""></label></div>
+<div class="readout" aria-live="polite"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">Both methods start from the same state. Results show final relative energy error. Try reducing the step and increasing the step count to keep total time fixed.</p></form>
+<h2>A sign hidden in the algebra</h2>
+<p>Forward Euler uses the old state in both updates. Squaring and adding the new coordinates makes the cross terms cancel. What remains is the old energy multiplied by 1 + h² at every step. The method injects energy even in exact arithmetic.</p>
+<p>Symplectic Euler updates momentum first, then advances position with the new momentum. For the step sizes above, energy oscillates within a bounded range. The phase can still drift.</p>
+<h2>Why this matters for learned dynamics</h2>
+<p>A learned model may estimate the derivative accurately while the integration scheme ruins the trajectory. Before comparing networks, I want the same integrator applied to an exact derivative. It gives the solver a chance to incriminate itself.</p>
+<p>This browser example contains no trained network. It is a baseline for the question of whether a learned model can conserve energy over a long rollout.</p><div class="links"><a href="https://github.com/adityamourya-hub/hamiltonian-flow-net">HamiltonianFlowNet</a><a href="geometry.html">Phase space</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="drift.html">The stationary wrist</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+</body></html>

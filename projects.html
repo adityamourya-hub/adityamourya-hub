@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Aditya Mourya</title>
+<meta name="description" content="Embedded machine learning, signal processing and the limits of measurement. Engineering work and experiments by Aditya Mourya, NSUT, New Delhi.">
+<meta property="og:title" content="Projects · Aditya Mourya">
+<meta property="og:description" content="Embedded machine learning, signal processing and the limits of measurement. Engineering work and experiments by Aditya Mourya, NSUT, New Delhi.">
+<meta name="theme-color" content="#1c3041">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Aditya Mourya</a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="projects.html" aria-current="page">Projects</a><a href="writing.html">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><h1>Projects</h1><p class="lead">Five engineering projects. Each starts with a failure I want to understand.</p><div class="rows"><div class="item"><div class="row"><h3><a href="https://github.com/adityamourya-hub/neuromorphic-lif-pipeline">Event camera to FPGA</a></h3><small>Verilog · Python · Yosys</small></div><p>One datapath serves 256 spiking neurons. I checked simulated RTL against a fixed-point reference at three clock ratios. Physical board timing remains unverified. <a href="decoder.html">Read the design note</a></p></div><div class="item"><div class="row"><h3><a href="https://github.com/adityamourya-hub/-FlashRT">FlashRT</a></h3><small>C++20 · DSP · CMake</small></div><p>A streaming runtime with fixed-capacity history, stateful filters and deadline scheduling. My continuity test compares 90,000 channel samples per configuration. <a href="streaming-state.html">Inspect the test</a></p></div><div class="item"><div class="row"><h3><a href="https://github.com/adityamourya-hub/lidar_imu_sensor">LiDAR and IMU fusion</a></h3><small>Python · ROS 2 · EKF</small></div><p>I modelled wheel slip and compared three state estimators. The reported run uses an offline Python model of a robot following a rectangle. <a href="wheel-slip.html">Compare estimates</a></p></div><div class="item"><div class="row"><h3><a href="https://github.com/adityamourya-hub/world-trainer">World Trainer</a></h3><small>TypeScript · Go</small></div><p>A deterministic simulation project with seeded inputs and checks for agreement between runtimes. The accompanying small example isolates one changed input. <a href="replay.html">Find the first mismatch</a></p></div><div class="item"><div class="row"><h3><a href="https://github.com/adityamourya-hub/physio-voice-agent">Bilingual voice receptionist</a></h3><small>Python · FastAPI · LiveKit</small></div><p>A prototype for a fictional clinic. I tested 50 English and German scenarios offline and used ten concurrent threads to check that a slot could only be booked once. <a href="https://github.com/adityamourya-hub/physio-voice-agent/blob/main/PROJECT_STATUS.md">Review the test log</a></p></div></div><section><h2>Tools</h2><p>I use Verilog, Icarus Verilog, Yosys and Vivado for digital design. For numerical work I use Python, PyTorch and C++20. I use Git, CMake and Docker to keep experiments reproducible.</p></section><div class="links"><a href="https://github.com/adityamourya-hub">GitHub profile</a><a href="Aditya-Mourya.pdf">Résumé</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+</body></html>

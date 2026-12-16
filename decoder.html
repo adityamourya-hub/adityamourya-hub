@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From silicon to spikes · Aditya Mourya</title>
+<meta name="description" content="The first decision in my event pipeline is which details to throw away.">
+<meta property="og:title" content="From silicon to spikes · Aditya Mourya">
+<meta property="og:description" content="The first decision in my event pipeline is which details to throw away.">
+<meta name="theme-color" content="#1c3041">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Aditya Mourya</a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="projects.html">Projects</a><a href="writing.html" aria-current="page">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="writing.html">Writing</a> <span>/</span> Design note</div><h1>From silicon to spikes</h1><p class="lead">The first decision in my event pipeline is which details to throw away.</p><p>A brightness event carries a coordinate, a polarity and a timestamp. The decoder assigns every 8 × 8 patch of the 128 × 128 input to a single neuron. Shift each coordinate right by three bits, then use the patch row and column to compute the address.</p>
+<form id="lab" class="lab" data-test="decoder" hidden>
+<div class="controls"><label>Pixel x <output for="xx">7</output><input id="xx" name="xx" type="range" min="0" max="127" step="1" value="7" data-unit=""></label><label>Pixel y <output for="yy">8</output><input id="yy" name="yy" type="range" min="0" max="127" step="1" value="8" data-unit=""></label></div>
+<div class="readout" aria-live="polite"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">Move x from 7 to 8, then from 8 to 9. The two one-pixel moves have different consequences.</p></form>
+<h2>A zero worth keeping</h2>
+<p>Pixel (0, 0) maps to neuron zero. If that neuron fires in tick zero the output word can be entirely zero. A consumer that treats zero as an empty value silently discards a valid spike. The valid and ready signals decide when a word transfers.</p>
+<h2>What the model omits</h2>
+<p>The Python reference assumes that events arrive. An RTL pipeline also has queues, clock crossings and a finite service rate. Before comparing spike counts, inspect the drop counter. A missing input and a failed threshold test can produce the same silence.</p>
+<p>The repository records simulation checks and a synthesis estimate. Board timing and physical camera operation remain separate tests.</p><div class="links"><a href="https://github.com/adityamourya-hub/neuromorphic-lif-pipeline/blob/main/rtl/neuro_top.v">Verilog</a><a href="https://github.com/adityamourya-hub/neuromorphic-lif-pipeline/blob/main/results/regression_summary.txt">Regression log</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="motion.html">Motion without a frame</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+</body></html>

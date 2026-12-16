@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The geometry of a false prediction · Aditya Mourya</title>
+<meta name="description" content="An orbit can conserve energy perfectly and put the particle on the wrong side of the circle.">
+<meta property="og:title" content="The geometry of a false prediction · Aditya Mourya">
+<meta property="og:description" content="An orbit can conserve energy perfectly and put the particle on the wrong side of the circle.">
+<meta name="theme-color" content="#1c3041">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Aditya Mourya</a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="projects.html">Projects</a><a href="writing.html" aria-current="page">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="writing.html">Writing</a> <span>/</span> Mathematical note</div><h1>The geometry of a false prediction</h1><p class="lead">An orbit can conserve energy perfectly and put the particle on the wrong side of the circle.</p><p>Consider a unit oscillator. Start at position one with zero velocity. Rotate its state in the phase plane at the wrong angular speed. Every predicted point has exactly the right energy. Its position can be wrong by the entire diameter.</p>
+<form id="lab" class="lab" data-test="geometry" hidden>
+<div class="controls"><label>Frequency error <output for="rate">5%</output><input id="rate" name="rate" type="range" min="-10" max="10" step="1" value="5" data-unit="%"></label><label>True periods elapsed <output for="cycles">10</output><input id="cycles" name="cycles" type="range" min="1" max="30" step="1" value="10" data-unit=""></label></div>
+<div class="readout" aria-live="polite"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">Analytic circular paths with unit radius. Distance is measured in the position–velocity plane.</p></form>
+<h2>What survives a transformation</h2>
+<p>Every rotation preserves the area of a patch in this plane. It also preserves the distance to the origin. Neither property specifies the angle the point ought to traverse in a second.</p>
+<p>This is why I want a trajectory metric beside every conservation plot. The constraint rules out some bad predictions. A continuum of bad predictions survives.</p><div class="links"><a href="https://github.com/adityamourya-hub/hamiltonian-flow-net">HamiltonianFlowNet</a><a href="energy.html">Energy and discretization</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="invisible.html">A carrier you can hear</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+</body></html>

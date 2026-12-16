@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen to a neuron · Aditya Mourya</title>
+<meta name="description" content="Ten changes in brightness become a rhythm. Move the threshold and some of the notes disappear.">
+<meta property="og:title" content="Listen to a neuron · Aditya Mourya">
+<meta property="og:description" content="Ten changes in brightness become a rhythm. Move the threshold and some of the notes disappear.">
+<meta name="theme-color" content="#1c3041">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Aditya Mourya</a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Sound study</div><h1>Listen to a neuron</h1><p class="lead">Ten changes in brightness become a rhythm. Move the threshold and some of the notes disappear.</p><p>The camera fixture has two active patches. The first gets four positive events. The second gets six events, one of them negative. My instrument gives each patch a different pitch and stretches the original time axis by a factor of 3,000.</p>
+<form id="lab" class="lab" data-test="listen" hidden>
+<div class="controls"><label>Firing threshold <output for="threshold">1024</output><input id="threshold" name="threshold" type="range" min="384" max="1280" step="128" value="1024" data-unit=""></label><label>Listen to<select name="hear"><option value="spikes" selected>Output spikes</option><option value="input">All ten inputs</option></select></label></div>
+<div class="readout" aria-live="polite"></div>
+<div class="lab-actions"><button type="button" class="play">Play sound</button><button type="reset">Reset</button></div>
+<p class="small">Press play to hear the selected sequence. Keep the volume low.</p></form>
+<h2>A score written by a threshold</h2>
+<p>At 1,024 units the outputs land at 60 and 1,124 µs. Lower the threshold to 512 and the model fires four times. The source timestamps are identical. The new rhythm comes from how the system selects events.</p>
+<p>All the events for each individual patch occur within one tick. This version can accumulate charge without applying decay. For a case where that simplification fails, see the <a href="one-microsecond.html">clock boundary experiment</a>.</p>
+<h2>Three takes</h2>
+<p>The twelve-second recording plays the input, the 1,024 threshold and the 512 threshold in four-second sections. The pitches are a compositional choice. These are synthetic camera events, with no biological recording involved.</p>
+<audio controls preload="none" src="Ten-Events.mp3" aria-label="Ten Events, three takes"></audio><div class="links"><a href="Ten-Events.mp3">Recording</a><a href="data/two_patches.csv">Input CSV</a><a href="https://github.com/adityamourya-hub/neuromorphic-lif-pipeline">FPGA project</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="assam.html">Mind the revisit gap</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+</body></html>

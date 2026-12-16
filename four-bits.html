@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two weights, one byte · Aditya Mourya</title>
+<meta name="description" content="The value −1 looks like 15 until the reader remembers how wide the integer was.">
+<meta property="og:title" content="Two weights, one byte · Aditya Mourya">
+<meta property="og:description" content="The value −1 looks like 15 until the reader remembers how wide the integer was.">
+<meta name="theme-color" content="#1c3041">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Aditya Mourya</a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="projects.html">Projects</a><a href="writing.html" aria-current="page">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="writing.html">Writing</a> <span>/</span> Implementation note</div><h1>Two weights, one byte</h1><p class="lead">The value −1 looks like 15 until the reader remembers how wide the integer was.</p><p>Each signed four-bit weight occupies one nibble. My convention here puts the first weight in the low nibble and the second in the high nibble. Keep the low four bits of each input, shift the second left by four, then combine them.</p>
+<form id="lab" class="lab" data-test="pack" hidden>
+<div class="controls"><label>Low weight <output for="lo">-1</output><input id="lo" name="lo" type="range" min="-8" max="7" step="1" value="-1" data-unit=""></label><label>High weight <output for="hi">3</output><input id="hi" name="hi" type="range" min="-8" max="7" step="1" value="3" data-unit=""></label></div>
+<div class="readout" aria-live="polite"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">Signed range −8 through 7. The round trip decodes the packed byte.</p></form>
+<h2>The contract at the boundary</h2>
+<p>The decoder masks the low nibble, then interprets values 8 through 15 by subtracting 16. A nibble with all four bits set becomes −1. Swap the two halves and the storage cost stays identical while the layer computes a different result.</p>
+<p>My ExecuTorch proposal is scoped to per-tensor linear layers on Cortex-M. Packing before execution is one part of it. Dispatch, fallback, bias and odd widths need their own checks. The browser only demonstrates signed packing. It measures neither total model size nor target cycles.</p><div class="links"><a href="https://github.com/pytorch/executorch/pull/26776">ExecuTorch proposal #26776</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="observation.html">What counts as an observation?</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+</body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The stationary wrist · Aditya Mourya</title>
+<meta name="description" content="Leave an accelerometer on a desk. Its estimate of distance can keep growing.">
+<meta property="og:title" content="The stationary wrist · Aditya Mourya">
+<meta property="og:description" content="Leave an accelerometer on a desk. Its estimate of distance can keep growing.">
+<meta name="theme-color" content="#1c3041">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Aditya Mourya</a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Calculation</div><h1>The stationary wrist</h1><p class="lead">Leave an accelerometer on a desk. Its estimate of distance can keep growing.</p><p>Suppose gravity has been subtracted and a constant residual bias b remains on one horizontal axis. Integrating once produces a velocity error bt. Integrating again produces a displacement error of bt²/2. The desk has barely entered the mathematics.</p>
+<form id="lab" class="lab" data-test="drift" hidden>
+<div class="controls"><label>Residual bias <output for="bias">5 mm/s²</output><input id="bias" name="bias" type="range" min="-20" max="20" step="1" value="5" data-unit=" mm/s²"></label><label>Elapsed time <output for="time">30 s</output><input id="time" name="time" type="range" min="1" max="90" step="1" value="30" data-unit=" s"></label></div>
+<div class="readout" aria-live="polite"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">Initial position and velocity errors are zero.</p></form>
+<h2>A test worth doing</h2>
+<p>Leave the device flat, estimate a bias on one time interval and freeze the estimate. On a second interval, report displacement before and after correction. Reusing the calibration interval would make the correction look better than it is.</p>
+<p>Now tilt the device slightly. An orientation error lets gravity leak into the horizontal estimate. A constant bias correction learned on the desk may be useless on a moving wrist.</p>
+<p>The calculator isolates one term in that error budget. It uses no phone sensors and contains no hardware measurements.</p><div class="links"><a href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-696.html">Woodman on inertial navigation</a><a href="wheel-slip.html">Sensor fusion</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="replay.html">The first divergent frame</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+</body></html>

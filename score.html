@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How one prediction scored twice · Aditya Mourya</title>
+<meta name="description" content="Two requests had the same text. Only one received an answer. The evaluator awarded both full credit.">
+<meta property="og:title" content="How one prediction scored twice · Aditya Mourya">
+<meta property="og:description" content="Two requests had the same text. Only one received an answer. The evaluator awarded both full credit.">
+<meta name="theme-color" content="#1c3041">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Aditya Mourya</a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="projects.html">Projects</a><a href="writing.html" aria-current="page">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="writing.html">Writing</a> <span>/</span> Code review</div><h1>How one prediction scored twice</h1><p class="lead">Two requests had the same text. Only one received an answer. The evaluator awarded both full credit.</p><p>Both requests said “tell me a joke”. Their IDs were different. Each expected the system to abstain. The prediction file contained a single abstention for request A.</p>
+<p>The replay code looked up the result by text. It found the same record for A and B. The reported score was perfect.</p>
+<form id="lab" class="lab" data-test="score" hidden>
+<div class="controls"><label>Match predictions by<select name="key"><option value="query" selected>Prompt text</option><option value="id">Request ID and text</option></select></label></div>
+<div class="readout" aria-live="polite"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">One prediction for A. No prediction for B. Both expect an abstention.</p></form>
+<h2>Preserve identity</h2>
+<p>The fix keeps the recorded ID together with the literal query. The missing prediction stays unknown. Old prediction files keyed by text still work where the text uniquely identifies a request. Ambiguity now produces an explicit error.</p>
+<p>A related verification bug had the opposite shape. A JSON object could contain two answers under one key and the parser silently retained the last. Rejecting duplicates at read time kept the scorer from certifying an answer it had never fully inspected.</p>
+<p>The two changes merged separately. The tiny example above illustrates their motivation using the repeated-query case.</p><div class="links"><a href="https://github.com/NousResearch/hermes-agent-self-evolution/pull/327">Merged PR #327</a><a href="https://github.com/NousResearch/hermes-agent-self-evolution/pull/329">Merged PR #329</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="four-bits.html">Two weights, one byte</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+</body></html>
