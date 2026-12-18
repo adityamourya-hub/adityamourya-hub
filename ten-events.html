@@ -20,7 +20,7 @@
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Sound · OPATE</div><h1>Sonifying event camera data</h1><p class="lead">I used ten synthetic brightness changes to compare the timing of the input with the spikes emitted by a simple neuron model.</p>
+<article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Sound · op8</div><h1>Sonifying event camera data</h1><p class="lead">I used ten synthetic brightness changes to compare the timing of the input with the spikes emitted by a simple neuron model.</p>
 <p>Four positive events arrive at the first patch. Six events arrive at the second, one of them negative. I assigned each patch a pitch and stretched time by a factor of 3,000 so the events are audible.</p>
 <form id="lab" class="lab" data-test="listen" hidden>
 <div class="controls"><label>Firing threshold <output for="threshold">1024</output><input id="threshold" name="threshold" type="range" min="384" max="1280" step="128" value="1024" data-unit=""></label><label>Listen to<select name="hear"><option value="spikes" selected>Output spikes</option><option value="input">All ten inputs</option></select></label></div>
@@ -33,7 +33,7 @@
 <p>Each patch receives all its own events within one tick, so this version can accumulate charge without decay. The <a href="one-microsecond.html">clock boundary example</a> shows when that assumption fails.</p>
 <h2>Recording</h2>
 <p>The twelve-second recording starts with the ten inputs. At four seconds it switches to the higher threshold and at eight seconds to the lower one. The pitches are my choice. There is no biological recording in the piece.</p>
-<audio controls preload="none" src="Ten-Events.mp3" aria-label="Ten Events by OPATE"></audio><div class="links"><a href="Ten-Events.mp3">Recording</a><a href="data/two_patches.csv">Input CSV</a><a href="https://github.com/adityamourya-hub/neuromorphic-lif-pipeline">Neuron simulation</a></div></article><div class="next">Related &nbsp;<a href="invisible.html">Amplitude modulation of a 220 Hz tone</a></div>
+<audio controls preload="none" src="Ten-Events.mp3" aria-label="Ten Events by op8"></audio><div class="links"><a href="Ten-Events.mp3">Recording</a><a href="data/two_patches.csv">Input CSV</a><a href="https://github.com/adityamourya-hub/neuromorphic-lif-pipeline">Neuron simulation</a></div></article><div class="next">Related &nbsp;<a href="invisible.html">Amplitude modulation of a 220 Hz tone</a></div>
 </main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

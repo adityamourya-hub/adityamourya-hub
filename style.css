@@ -182,3 +182,12 @@ a[aria-current=location]{color:var(--accent)}
  h1{font-size:1.97rem}
  .work h3{font-size:1.14rem}
 }
+
+.artist-separator{font-weight:400;color:var(--accent);padding:0 .12em}
+.instrument audio{margin:18px 0 12px}
+.instrument .row{flex-wrap:wrap;font-size:.94rem}
+.instrument .row a{font-weight:700;font-size:.94rem}
+.instrument .row .small{font-variant-numeric:tabular-nums}
+.instrument select:disabled{opacity:.7}
+.instrument-error{color:var(--text);font-size:.95rem}
+#metal,#delay,#ten{scroll-margin-top:15px}

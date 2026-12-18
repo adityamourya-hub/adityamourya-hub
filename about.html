@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About me · Aditya Mourya</title>
-<meta name="description" content="Aditya Mourya’s work on event cameras, evaluation software and sound in New Delhi.">
+<meta name="description" content="Aditya Mourya on electronics at NSUT, open-source software, sound design as op8 and the right to study.">
 <meta property="og:title" content="About me · Aditya Mourya">
-<meta property="og:description" content="Aditya Mourya’s work on event cameras, evaluation software and sound in New Delhi.">
+<meta property="og:description" content="Aditya Mourya on electronics at NSUT, open-source software, sound design as op8 and the right to study.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
@@ -21,17 +21,22 @@
 </div></header>
 <main id="content">
 <h1>About me</h1>
-<p class="lead">I’m Aditya Mourya, an electronics and communication engineering student at Netaji Subhas University of Technology in New Delhi.</p>
-<h2>Engineering</h2>
-<p>At the <a href="casp.html">Advanced CASP Research Lab</a> I worked on the interface between an event camera and an FPGA. I used a logic analyser to debug how the bus signals behaved when data crossed between clocks.</p>
-<p>In software I often start with one input I can check by hand. For a <a href="score.html">bug in Hermes</a>, I needed two requests with identical text and a prediction for only one of them. That was enough to reproduce the error and test what should happen to older prediction files.</p>
-<p>I’m interested in how much a model can infer from a partial observation. I’m working through that question with <a href="motion.html">event cameras</a> and <a href="world.html">simple models of motion</a>.</p>
-<h2>Music</h2>
-<p>I record as <a href="sound.html">OPATE</a>. My <a href="ten-events.html">sound experiment</a> uses the same ten events three times. I chose the pitches and left the timing to the data.</p>
-<h2>Personal</h2>
-<p>I stand with Palestinians. I oppose war and support peace.</p>
-<h2>Contact</h2>
-<p>I’m open to collaboration on signal processing, ML evaluation and open-source tools. A small example of a problem is a good way to start.</p>
+<p class="lead">I’m Aditya Mourya. I study electronics and communication engineering at Netaji Subhas University of Technology in New Delhi. I write software, design digital circuits and make music as <a href="sound.html">op8</a>.</p>
+<h2>Electronics and software</h2>
+<p>At NSUT’s Advanced CASP Research Lab, I built an <a href="casp.html">interface for an event camera</a>. Each pixel reports changes in brightness. My part was to get those events across the camera bus and into an Artix-7 FPGA. When the timing was off, I used a logic analyser to see what the signals were doing between clock edges.</p>
+<p>I’m interested in what happens to a measurement after it leaves the sensor. In <a href="streaming-state.html">FlashRT</a>, I divided a one-second signal into blocks of ten different sizes and ran each version through the same filter. I wanted to know whether moving a buffer boundary would change which spikes the detector reported.</p>
+<h2>How I work</h2>
+<p>I usually start with an example I can check by hand. For a <a href="parcels.html">parcel tracker</a>, that meant going through a video and writing down when each parcel crossed a line. Two different corrections both gave me seven crossings. Only one kept the parcel at 18.1 seconds.</p>
+<p>In <a href="open-source.html">open source</a>, I try to turn that kind of example into a regression test. I enjoy figuring out which behaviour people already depend on. In Hermes, that meant keeping old prediction files readable whenever a request could still be identified unambiguously.</p>
+<h2>Sound design</h2>
+<p>I’m drawn to the percussion in industrial music and the long decays in ambient records. With <a href="sound.html">op8</a>, I’ve been working on how to get both out of the same sound.</p>
+<p>In <a href="sound.html#metal">the percussion synthesiser</a>, a short hit can sound like a muted tap or ring through the next few beats. In <a href="sound.html#delay">the delay experiment</a>, I leave gaps in a four-note phrase so the repeats become part of the rhythm.</p>
+<h2>Palestine and the right to study</h2>
+<p>I stand with Palestinians and oppose war. A part of university life I value is having the time and space to work through a problem, leave it for the day and come back to it the next morning.</p>
+<p>Reem Abd, a data science student in Gaza, <a href="https://wearenotnumbers.org/the-family-phone-the-route-to-my-future/">wrote about attending lectures on a phone she shared with four members of her family</a>. Her brother needed it for his own classes. Her mother needed it to check on relatives.</p>
+<p>I want Palestinian students to have the time and security to finish their education. For me, a lasting peace means being able to live safely at home, stay close to family and make plans that extend beyond the next day.</p>
+<h2>Working together</h2>
+<p>I’m open to collaborating on sensor processing, evaluation tools and audio software. I’m especially interested in recordings, test cases or traces that are hard to explain. <a href="now.html">Here’s what I’m working on</a>.</p>
 <div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://www.linkedin.com/in/aditya-mourya-665387215/">LinkedIn</a><a href="Aditya-Mourya.pdf">CV (PDF)</a></div>
 </main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
