@@ -4,6 +4,7 @@ const mode = $('#theme'), root = document.documentElement;
 const menu = $('#menu'), nav = $('#nav');
 mode.hidden=menu.hidden=false;
 function paintTheme(){
+  document.querySelector('meta[name="theme-color"]').content=root.dataset.theme==='dark'?'#151817':'#fcfcfa';
   mode.textContent=root.dataset.theme==='dark'?'Light mode':'Dark mode';
 }
 paintTheme();
@@ -34,8 +35,64 @@ function spikes(t){
 const chunkData={"1": {"kept": [0, 0, 0], "reset": [89994, 89994, 22506]}, "7": {"kept": [0, 0, 0], "reset": [89979, 89979, 5946]}, "32": {"kept": [0, 0, 0], "reset": [89904, 89904, 2311]}, "64": {"kept": [0, 0, 0], "reset": [89808, 89808, 1912]}, "123": {"kept": [0, 0, 0], "reset": [89631, 89631, 1318]}, "128": {"kept": [0, 0, 0], "reset": [89616, 89616, 1424]}, "256": {"kept": [0, 0, 0], "reset": [89216, 89232, 1196]}, "1024": {"kept": [0, 0, 0], "reset": [74482, 85648, 963]}, "4096": {"kept": [0, 0, 0], "reset": [65573, 70459, 283]}, "30000": {"kept": [0, 0, 0], "reset": [0, 0, 0]}};
 const num=n=>n.toLocaleString('en-US');
 function show(title,detail){return '<strong>'+title+'</strong>'+detail}
+// Reported results from docs/figures/real_run_summary.json in the linked revision.
+// Convert the rounded basis points to ten-thousandths before subtraction.
+const scores = [["Always zero", 95535, 58772], ["Ridge", 95681, 58855], ["MLP", 97001, 59915], ["Jump network", 97285, 59735], ["Regime network", 97193, 59586], ["PCA + ridge", 95568, 58755], ["Autoencoder + ridge", 95554, 58749], ["Trimmed ensemble", 95717, 58829]];
+
+function forecastTable(metric) {
+  const column = metric === 'mae' ? 2 : 1;
+  const ranking = [...scores].sort((a, b) => a[column] - b[column]);
+  const base = scores[0][column];
+  const precision = n => (n / 10000).toFixed(4);
+  const rows = ranking.map(row => {
+    const gap = row[column] - base;
+    const label = gap === 0 ? 'Baseline' : (gap > 0 ? '+' : '−') + precision(Math.abs(gap));
+    return `<tr><th scope="row">${row[0]}</th><td>${precision(row[column])}</td><td>${label}</td></tr>`;
+  });
+  return show(ranking[0][0] + ' ranks first',
+    `<table><thead><tr><th scope="col">Model</th><th scope="col">${column === 2 ? 'MAE' : 'RMSE'}</th><th scope="col">vs zero</th></tr></thead>
+     <tbody>${rows.join('')}</tbody></table>`);
+}
+
+// The two requests both read the empty calendar in the unprotected case.
+function bookingExample(start, locked) {
+  const overlap = Math.max(0, Math.min(45, start + 30) - start);
+  const blocked = start === 0 || (overlap > 0 && locked);
+  const note = !overlap ? 'Both appointments fit. The first ends by the time the second begins.'
+    : locked ? 'B checks the calendar after A commits and finds the overlap.'
+    : start === 0 ? 'The identical start times trip the unique constraint. Move B to 10:30 to bypass it.'
+    : 'Both checks see a free slot. The start times differ, so the unique constraint lets both through.';
+  const fmt = m => (m < 60 ? '10:' : '11:') + String(m % 60).padStart(2, '0');
+  const line = (key, begin, duration, conflict) =>
+    `<div class="agenda"><span>${key} &nbsp; ${fmt(begin)} – ${fmt(begin+duration)}</span>
+      <div class="track" aria-hidden="true"><i class="${conflict?'refused':''}" style="left:${100*begin/90}%;width:${100*duration/90}%"></i></div>
+      <span>${conflict ? 'Rejected' : 'Booked'}</span></div>`;
+  return show((blocked ? 'One booking' : 'Two bookings') + (overlap && !blocked ? ' · '+overlap+' min double-booked' : ' · no conflict'),
+    line('A',0,45,false) + line('B',start,30,blocked) + '<p>' + note + '</p>');
+}
+
+// Manual review of the parcel clip in docs/REAL_FOOTAGE.md.
+function parcelReplay(policy) {
+  const tenths = [22,36,47,88,93,126,151,171,181,199];
+  const extras = new Set([93,171,199]);
+  const keep = t => policy === 'stop' ? t <= 164 : policy === 'audit' ? !extras.has(t) : true;
+  const total = tenths.filter(keep).length;
+  const times = tenths.map(t => {
+    const label = (t/10).toFixed(1)+' s';
+    return keep(t) ? '<span>'+label+'</span>' : '<s><span class="sr">Removed </span>'+label+'</s>';
+  }).join('');
+  const detail = policy === 'stop'
+    ? 'Three crossings dropped. The one at 18.1 s was a real parcel. The duplicate at 9.3 s remains.'
+    : policy === 'audit' ? 'The count at 18.1 s is back and the duplicate at 9.3 s is gone. One mailer is still missing.'
+    : 'The hand count was eight. Watch what happens to the crossing at 18.1 s when you change the rule.';
+  return show(total+' crossings kept', '<div class="crossings">'+times+'</div>'+detail);
+}
+
 function result(test,p){
   switch(test){
+    case 'forecast':return forecastTable(p.metric);
+    case 'booking':return bookingExample(p.startB,p.lock);
+    case 'parcels':return parcelReplay(p.policy);
     case 'phase':{
       const times=[0,20,40,60].map(i=>i+p.start);
       let v=0,t=0;

@@ -6,16 +6,17 @@
 <meta name="description" content="Two jobs. One processor. A task that takes two milliseconds can arrive seven milliseconds late.">
 <meta property="og:title" content="The cost of a missed deadline · Aditya Mourya">
 <meta property="og:description" content="Two jobs. One processor. A task that takes two milliseconds can arrive seven milliseconds late.">
-<meta name="theme-color" content="#1c3041">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js"></script>
+<script defer src="main.js?v=3"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
-<a class="brand" href="index.html">Aditya Mourya</a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content"><article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Scheduling model</div><h1>The cost of a missed deadline</h1><p class="lead">Two jobs. One processor. A task that takes two milliseconds can arrive seven milliseconds late.</p><p>A background task and a sensor update become ready at the same instant. The sensor update needs 2 ms and is due by 4 ms. The background job has a 100 ms deadline. In the first queue it arrived first. In the second queue the earlier deadline wins.</p>
@@ -27,5 +28,5 @@
 <h2>An average can hide the failure</h2>
 <p>Both schedules perform the same amount of work and finish the batch at exactly the same time. Only one completion time matters to the sensor. A throughput measurement would miss the distinction.</p>
 <p>This example assumes both tasks are ready at zero and run without interruption. If the urgent task arrives after the long job starts, a non-preemptive scheduler cannot simply reorder the past. A useful trace needs release times, dispatch times, execution durations and absolute deadlines.</p><div class="links"><a href="https://github.com/adityamourya-hub/-FlashRT/blob/main/tests/test.cpp">Scheduling tests</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="decoder.html">From silicon to spikes</a></div></main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

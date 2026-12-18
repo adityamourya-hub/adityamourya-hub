@@ -2,40 +2,36 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditya Mourya · Embedded ML and signal processing</title>
-<meta name="description" content="Embedded machine learning, signal processing and the limits of measurement. Engineering work and experiments by Aditya Mourya, NSUT, New Delhi.">
-<meta property="og:title" content="Aditya Mourya · Embedded ML and signal processing">
-<meta property="og:description" content="Embedded machine learning, signal processing and the limits of measurement. Engineering work and experiments by Aditya Mourya, NSUT, New Delhi.">
-<meta name="theme-color" content="#1c3041">
+<title>Aditya Mourya · Machine learning and software engineering</title>
+<meta name="description" content="Aditya Mourya, engineering student at NSUT in Delhi. Machine learning, backend development and C++ systems. Read the code, try the experiments or get in touch.">
+<meta property="og:title" content="Aditya Mourya · Machine learning and software engineering">
+<meta property="og:description" content="Aditya Mourya, engineering student at NSUT in Delhi. Machine learning, backend development and C++ systems. Read the code, try the experiments or get in touch.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js"></script>
-</head><body>
+<script defer src="main.js?v=3"></script>
+</head><body class="home">
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
-<a class="brand" href="index.html">Aditya Mourya</a>
-<nav aria-label="Main" id="nav"><a href="index.html" aria-current="page">About</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
+<nav aria-label="Main" id="nav"><a href="index.html" aria-current="page">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><div class="intro"><h1>Aditya Mourya</h1>
-<p>I work on <strong>embedded ML</strong> and <strong>real-time signal processing</strong>. I study electronics and communication engineering at <a href="https://www.nsut.ac.in/">NSUT, New Delhi</a>.</p>
-<p>I’m interested in what machines miss. A clock edge can erase a spike. A filter can invent one. I write Verilog, C++ and Python to find out where the discrepancy begins.</p>
-<div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://www.linkedin.com/in/aditya-mourya-665387215/">LinkedIn</a><a href="Aditya-Mourya.pdf">Résumé</a></div></div>
-<section><h2>Selected research</h2>
-<ul class="news">
-<li><a href="one-microsecond.html">Can one microsecond erase a spike?</a> Four camera events, two start times and a neuron that fires only once. <a href="one-microsecond.html#lab">Try it</a>.</li>
-<li><a href="streaming-state.html">What a filter forgets.</a> A test of FlashRT across ten buffer sizes, with a deliberately broken control.</li>
-<li><a href="wheel-slip.html">When the wheels lie.</a> In a robot simulation, adding LiDAR cut the trajectory error by just four millimetres. The interesting part is why.</li>
-<li><a href="assam.html">Mind the revisit gap.</a> How often could a satellite see a flood in Assam within 48 hours?</li>
-</ul></section>
-<section><h2>On the bench</h2>
-<p>Start with <a href="ten-events.html">Ten Events</a>, a short piece of sound made from a spiking neuron. Then try to <a href="geometry.html">break an orbit</a> without changing its energy, or <a href="four-bits.html">pack two weights into one byte</a>.</p>
-<p>All <a href="experiments.html">experiments</a> run in the browser. Each one explains what was measured, simulated or assumed.</p></section>
-<section><h2>Open source</h2>
-<p>Two of my fixes landed in Nous Research’s Hermes project. One stopped a single prediction from <a href="score.html">scoring twice</a>. The other rejects <a href="https://github.com/NousResearch/hermes-agent-self-evolution/pull/329">duplicate JSON keys</a> before evaluation.</p>
-<p>More <a href="open-source.html">contributions</a> to ExecuTorch, Diffusers and RISC-V DV are listed with their review status.</p></section>
-<section><h2>Elsewhere</h2><p>I write about <a href="observation.html">the meaning of an observation</a> and <a href="new-sense.html">learning a new sense</a>. I make music as <a href="sound.html">OPATE</a>.</p>
-<p>I’m open to engineering internships and early-career roles. <a href="mailto:aditya.mourya.ug22@nsut.ac.in">aditya.mourya.ug22@nsut.ac.in</a></p></section></main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+<main id="content"><div class="intro">
+<h1>Aditya Mourya</h1>
+<p>I study electronics at <a href="https://www.nsut.ac.in/">NSUT in Delhi</a> and write software in Python and C++. I’m looking for internships and early-career roles in <strong>machine learning</strong> and <strong>software engineering</strong>.</p>
+<p>One of my favourite bugs starts with “tell me a joke”. I gave the Hermes evaluator two copies of that prompt and just one recorded answer. It gave me 2/2. Here’s <a href="score.html">why it counted the answer twice</a> and how I fixed it.</p>
+<div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://www.linkedin.com/in/aditya-mourya-665387215/">LinkedIn</a><a href="Aditya-Mourya.pdf">Résumé</a></div>
+</div>
+<section><div class="section-head"><h2>Selected work</h2><a href="projects.html">All projects <span aria-hidden="true">→</span></a></div>
+<ul class="work"><li><div class="category">Machine learning</div><div><h3><a href="forecast.html">The forecast that lost to zero</a></h3><p>I compared seven models on 222,203 forecasts of gold returns. Change how you measure error and the autoencoder edges past a forecast of zero.</p></div></li><li><div class="category">Backend engineering</div><div><h3><a href="booking.html">Two callers, one calendar</a></h3><p>Two callers can pick different start times and still double-book the same person. I tested my FastAPI service with ten simultaneous requests.</p></div></li><li><div class="category">Computer vision</div><div><h3><a href="parcels.html">Eight parcels, ten counts</a></h3><p>My OpenCV tracker counted all 14 boxes in the synthetic clip. On real footage it counted the same black mailer twice, half a second apart.</p></div></li><li><div class="category">C++ systems</div><div><h3><a href="streaming-state.html">What a filter forgets</a></h3><p>I fed the same signal to FlashRT in ten different block sizes. Rebuilding the filter every 128 frames changed 1,424 spike decisions.</p></div></li></ul></section>
+<section><div class="section-head"><h2>Open source</h2><a href="open-source.html">Contributions <span aria-hidden="true">→</span></a></div>
+<p>Two of my changes landed in <a href="https://github.com/NousResearch/hermes-agent-self-evolution/pull/327">Nous Research’s Hermes evaluation code</a>. I’ve also proposed changes to how <a href="https://github.com/huggingface/diffusers/pull/15638">Hugging Face Diffusers</a> selects layers and how <a href="https://github.com/pytorch/executorch/pull/26776">PyTorch ExecuTorch</a> packs 4-bit weights.</p>
+</section>
+<section><h2>After hours</h2>
+<p>I make music as <a href="sound.html">OPATE</a>. For <a href="ten-events.html">Ten Events</a>, I stretched a millisecond of sensor activity into a rhythm. You can listen to the input, then hear what the neuron kept.</p>
+<p>I’m also trying to work out <a href="new-sense.html">how long it would take to learn a new sense</a>.</p></section></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

@@ -6,16 +6,17 @@
 <meta name="description" content="Four events arrive twenty microseconds apart. Shift the whole burst by a single microsecond and the neuron falls silent.">
 <meta property="og:title" content="Can one microsecond erase a spike? · Aditya Mourya">
 <meta property="og:description" content="Four events arrive twenty microseconds apart. Shift the whole burst by a single microsecond and the neuron falls silent.">
-<meta name="theme-color" content="#1c3041">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js"></script>
+<script defer src="main.js?v=3"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
-<a class="brand" href="index.html">Aditya Mourya</a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html" aria-current="page">Research</a><a href="experiments.html">Experiments</a><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html" aria-current="page">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content"><article><div class="kicker"><a href="research.html">Research</a> <span>/</span> Simulation</div><h1>Can one microsecond erase a spike?</h1><p class="lead">Four events arrive twenty microseconds apart. Shift the whole burst by a single microsecond and the neuron falls silent.</p><p>I started with the first four brightness changes in a ten-event camera fixture. They land on the same neuron. Each adds 256 units of charge. At 1,024 the neuron fires and resets. Four events should be enough.</p>
@@ -34,5 +35,5 @@
 <p>This is a property of the synthetic input and the discrete decay rule. It says nothing about how often a physical camera misses motion. The next check is to replay the boundary pair in the RTL testbench and compare the output addresses.</p>
 <h2>Reproduce</h2>
 <p>Run <code>python3 phase.py /path/to/neuromorphic-lif-pipeline</code> with the linked revision. The script writes one CSV row per offset. The control above computes the same four-event rule locally.</p><div class="links"><a href="data/phase.py">Python sweep</a><a href="data/phase.csv">All 1,024 trials</a><a href="https://github.com/adityamourya-hub/neuromorphic-lif-pipeline/tree/3b274cbe86822b4f04d63f0ed2a3b3c41b596b78">Reference model</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="streaming-state.html">What a filter forgets</a></div></main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

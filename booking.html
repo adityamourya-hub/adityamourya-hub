@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two callers, one calendar · Aditya Mourya</title>
+<meta name="description" content="Two callers can pick different start times and still double-book the same person. I tested my FastAPI service with ten simultaneous requests.">
+<meta property="og:title" content="Two callers, one calendar · Aditya Mourya">
+<meta property="og:description" content="Two callers can pick different start times and still double-book the same person. I tested my FastAPI service with ten simultaneous requests.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js?v=3"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="projects.html">Projects</a> <span>/</span> Backend engineering</div><h1>Two callers, one calendar</h1>
+
+<p class="lead">The second appointment starts at 10:30. The first one ends at 10:45. A unique constraint on start times is perfectly happy with that.</p>
+<p>I built a phone receptionist for a fictional physiotherapy practice. The agent can switch between English and German. The test I care about here runs without a microphone. Two people ask for the same practitioner and both get an offer before either books.</p>
+<h2>What each caller sees</h2>
+<p>Suppose both requests check the calendar before either writes. Both see an opening. If the start times are different, both inserts can succeed. Try putting the second caller at 10:00, then move them to 10:30.</p>
+<form id="lab" class="lab" data-test="booking" hidden>
+<div class="controls"><label>Second appointment<select name="startB"><option value="0">10:00 – 10:30</option><option value="15">10:15 – 10:45</option><option value="30" selected>10:30 – 11:00</option><option value="45">10:45 – 11:15</option><option value="60">11:00 – 11:30</option></select></label>
+<label>Write policy<select name="lock"><option value="0">Check before locking</option><option value="1">Lock before checking</option></select></label></div>
+<div class="readout" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">Two requests for one practitioner. A starts at 10:00 and wins any tie in this illustration. The Python test below lets SQLite decide who goes first.</p></form>
+<noscript><p class="small">Enable JavaScript to try the interactive example. The results are also described below.</p></noscript>
+<h2>Where the decision belongs</h2>
+<p>The agent can offer a slot, but the offer gets stale as soon as someone else books it. The FastAPI service has to check again. On SQLite I start the transaction with <code>BEGIN IMMEDIATE</code> before reading availability. That makes the second writer wait for the first booking to commit.</p>
+<p>I treat intervals as half open. An appointment ending at 10:45 leaves the next caller free to start at precisely 10:45. The small reproduction uses this overlap check for a single calendar.</p>
+<pre><code>SELECT 1 FROM visits
+WHERE start &lt; :requested_end
+  AND finish &gt; :requested_start</code></pre>
+<p>The trade-off is that SQLite serialises writers even if they’re booking different practitioners. I’m comfortable with that in the prototype. A busy service would need a contention test before I’d keep this design.</p>
+<h2>Make the test catch a broken implementation</h2>
+<p>In the API tests, ten threads start together. I expect one HTTP 201 and nine conflicts. I ran that test with identical starts and again with overlapping appointments. Removing the write lock broke both tests. A separate retry test checks that repeating an idempotency key returns the original appointment.</p>
+<p>The voice workflow ran through 50 scripted conversations offline. Those runs test the decisions and handoffs. I haven’t measured speech recognition or latency on a live phone call.</p>
+<p>To isolate the database behaviour, download <a href="data/booking_race.py" download>booking_race.py</a> and run <code>python3 booking_race.py</code>. It uses two threads and a temporary database. No server or API keys are needed.</p>
+
+<div class="links"><a href="https://github.com/adityamourya-hub/physio-voice-agent/blob/f4f2025c9fbc46ed0f12ab140636b44f2c04608d/src/physio_agent/clinic/service.py">Booking service</a><a href="https://github.com/adityamourya-hub/physio-voice-agent/blob/f4f2025c9fbc46ed0f12ab140636b44f2c04608d/src/physio_agent/clinic/db.py">Transaction setup</a><a href="https://github.com/adityamourya-hub/physio-voice-agent/blob/f4f2025c9fbc46ed0f12ab140636b44f2c04608d/tests/unit/test_booking_api.py">HTTP tests</a><a href="https://github.com/adityamourya-hub/physio-voice-agent/blob/f4f2025c9fbc46ed0f12ab140636b44f2c04608d/PROJECT_STATUS.md">Test log</a><a href="https://github.com/adityamourya-hub/physio-voice-agent">Repository</a></div>
+</article><div class="next">Read next &nbsp;<a href="parcels.html">Eight parcels, ten counts</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
+</body></html>

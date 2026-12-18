@@ -6,16 +6,17 @@
 <meta name="description" content="A line of pixels reports four changes. How much of the scene can we reconstruct?">
 <meta property="og:title" content="Motion without a frame · Aditya Mourya">
 <meta property="og:description" content="A line of pixels reports four changes. How much of the scene can we reconstruct?">
-<meta name="theme-color" content="#1c3041">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js"></script>
+<script defer src="main.js?v=3"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
-<a class="brand" href="index.html">Aditya Mourya</a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content"><article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Thought experiment</div><h1>Motion without a frame</h1><p class="lead">A line of pixels reports four changes. How much of the scene can we reconstruct?</p><p>Suppose a bright edge crosses four adjacent pixels at a constant speed. The pixel addresses alone tell us which pixels changed. Their order tells us the direction if a single edge generated them.</p>
@@ -27,5 +28,5 @@
 <h2>Two explanations, one trace</h2>
 <p>Four independent lights switched on in sequence could produce the very same events as a moving edge. Under the single-edge assumption we can estimate a velocity. Remove the assumption and even the presence of a moving object becomes uncertain.</p>
 <p>A useful next test is to feed both scenes to an estimator. If their observations are identical, a confident distinction must come from somewhere else. That is the part of the inference I want documented.</p><div class="links"><a href="https://arxiv.org/abs/1904.08405">Event-based vision survey</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="geometry.html">The geometry of a false prediction</a></div></main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

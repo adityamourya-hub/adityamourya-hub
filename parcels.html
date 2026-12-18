@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight parcels, ten counts · Aditya Mourya</title>
+<meta name="description" content="My OpenCV tracker counted all 14 boxes in the synthetic clip. On real footage it counted the same black mailer twice, half a second apart.">
+<meta property="og:title" content="Eight parcels, ten counts · Aditya Mourya">
+<meta property="og:description" content="My OpenCV tracker counted all 14 boxes in the synthetic clip. On real footage it counted the same black mailer twice, half a second apart.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js?v=3"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="projects.html">Projects</a> <span>/</span> Computer vision</div><h1>Eight parcels, ten counts</h1>
+
+<p class="lead">At 8.8 seconds a black mailer crossed the line. At 9.3 seconds the tracker counted it again under a different ID.</p>
+<p>My conveyor tracker had counted all fourteen parcels in a synthetic video. Then I watched a real sorting belt at two frames per second. I counted eight parcels. The program gave me ten.</p>
+<h2>What the camera could see</h2>
+<p>I ran a classical OpenCV detector on three clips, without YOLO weights. A Kalman filter helps keep the same ID on an object across frames. The counter follows an ID from the approach zone across a line. Once an ID has been counted, it can’t score again.</p>
+<p>That rule works beautifully until one object becomes two tracks. Black plastic was particularly awkward against the belt. One mailer split in two and another never registered at all.</p>
+<h2>The tempting fix</h2>
+<p>The optical flow on the exposed belt dropped enough for the system to flag a stop at 16.4 seconds. Two extra counts came in as the boxes crept forward, at 17.1 and 19.9 seconds. What if I just stopped counting at 16.4?</p>
+<form id="lab" class="lab" data-test="parcels" hidden>
+<div class="controls"><label>Counting rule<select name="policy"><option value="raw">Keep all crossings</option><option value="stop">Stop counting at 16.4 s</option><option value="audit">Remove the three known extras</option></select></label></div>
+<div class="readout" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">Replay of ten recorded timestamps. The last option uses a human review of this clip. It shows what a perfect removal of those three errors would achieve.</p></form>
+<noscript><p class="small">Enable JavaScript to try the interactive example. The results are also described below.</p></noscript>
+<p>That gets the total down to seven. It also discards the crossing at 18.1 seconds, which the manual review kept. Even removing only the three known extras leaves seven. There’s still a missing mailer.</p>
+<h2>What I’d label next</h2>
+<p>I’d label an ID and a crossing time for each physical parcel. Then I’d match each detection to at most one label and report duplicates separately from misses. Even a total of eight could hide both mistakes.</p>
+<p>The camera geometry is estimated from the clip. I’d use it to debug changes in motion. For a speed reading in metres per second, I’d first measure the belt in the scene.</p>
+
+<div class="links"><a href="https://github.com/adityamourya-hub/tracker-gaurdex.ai/blob/9590dd4e4da45c24008e8e8a6b8a5251ae624f73/task1-conveyor-tracker/docs/REAL_FOOTAGE.md">Clip and timestamps</a><a href="https://github.com/adityamourya-hub/tracker-gaurdex.ai/blob/9590dd4e4da45c24008e8e8a6b8a5251ae624f73/task1-conveyor-tracker/src/conveyor_vision/counter.py">Counter code</a><a href="https://github.com/adityamourya-hub/tracker-gaurdex.ai">Repository</a></div>
+</article><div class="next">Read next &nbsp;<a href="forecast.html">The forecast that lost to zero</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
+</body></html>

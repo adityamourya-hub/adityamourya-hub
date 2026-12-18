@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The forecast that lost to zero · Aditya Mourya</title>
+<meta name="description" content="I compared seven models on 222,203 forecasts of gold returns. Change how you measure error and the autoencoder edges past a forecast of zero.">
+<meta property="og:title" content="The forecast that lost to zero · Aditya Mourya">
+<meta property="og:description" content="I compared seven models on 222,203 forecasts of gold returns. Change how you measure error and the autoencoder edges past a forecast of zero.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js?v=3"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content"><article><div class="kicker"><a href="projects.html">Projects</a> <span>/</span> Machine learning</div><h1>The forecast that lost to zero</h1>
+
+<p class="lead">I asked seven models how much the price of gold would change in the next 15 minutes. A function that always returns zero beat every one of them on root mean squared error.</p>
+<p>The closest challenger was an autoencoder followed by ridge regression. Its RMSE was 9.5554 basis points. Zero scored 9.5535. Round both scores to one decimal place and you’d call it a tie.</p>
+<h2>What was the model allowed to see?</h2>
+<p>I started with 230,400 fifteen-minute bars from May 2012 to March 2022. At each cutoff I trained on up to 12,000 earlier examples, froze the models and predicted the next block of up to 960 observations. Across 232 windows that left 222,203 out-of-sample predictions per model.</p>
+<p>The awkward detail is the target. A row can have a timestamp before the cutoff and still need a future price to compute its label. I excluded rows whose outcome wasn’t available at prediction time. I also fitted the scalers, principal components and autoencoder inside each training window.</p>
+<h2>What changes with the metric?</h2>
+<p>Try mean absolute error. One basis point is 0.01 percentage points.</p>
+<form id="lab" class="lab" data-test="forecast" hidden>
+<div class="controls"><label>Rank the forecasts by<select name="metric"><option value="rmse">Root mean squared error</option><option value="mae">Mean absolute error</option></select></label></div>
+<div class="readout" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">Recorded test scores in basis points. Lower is better. The last column shows the difference from predicting zero. Switching metrics reorders the same run.</p></form>
+<noscript><p class="small">Enable JavaScript to try the interactive example. The results are also described below.</p></noscript>
+<p>With absolute error the autoencoder edges ahead, 5.8749 against 5.8772. With squared error, which gives more weight to large misses, zero wins, 9.5535 against 9.5554. These are tiny differences. Ranking first here tells me very little about how the models would fare on a fresh year of data.</p>
+<h2>A better question for this dataset</h2>
+<p>What if I ignore direction and just ask how large the next move will be? The model’s rank correlation with the absolute move was 0.365. A trailing average over 960 bars scored 0.213.</p>
+<p>I’d still want to look at the worst mistakes. In the tenth of observations where the model expected the most movement, it predicted 16.03 basis points on average. The actual mean was 12.79. It could sort quiet periods from busy ones better than it could judge just how busy they’d get.</p>
+<p>The next test I’d run is a frozen comparison on a later period, with the loss chosen before looking at the results.</p>
+
+<div class="links"><a href="https://github.com/adityamourya-hub/mcnelis-neural-net/blob/af23e5ad8ed66472a7491162df4965d4002ce128/xaubot/evaluation.py">Evaluation loop</a><a href="https://github.com/adityamourya-hub/mcnelis-neural-net/blob/af23e5ad8ed66472a7491162df4965d4002ce128/xaubot/models.py">Model code</a><a href="https://github.com/adityamourya-hub/mcnelis-neural-net/blob/af23e5ad8ed66472a7491162df4965d4002ce128/config/m15.json">Run configuration</a><a href="https://github.com/adityamourya-hub/mcnelis-neural-net/blob/af23e5ad8ed66472a7491162df4965d4002ce128/docs/figures/real_run_summary.json">Results JSON</a><a href="https://github.com/adityamourya-hub/mcnelis-neural-net">Repository</a></div>
+</article><div class="next">Read next &nbsp;<a href="booking.html">Two callers, one calendar</a></div></main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
+</body></html>

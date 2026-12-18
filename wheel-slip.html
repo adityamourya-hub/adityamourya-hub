@@ -6,16 +6,17 @@
 <meta name="description" content="What did the third sensor buy? On this route, four millimetres.">
 <meta property="og:title" content="When the wheels lie · Aditya Mourya">
 <meta property="og:description" content="What did the third sensor buy? On this route, four millimetres.">
-<meta name="theme-color" content="#1c3041">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js"></script>
+<script defer src="main.js?v=3"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
-<a class="brand" href="index.html">Aditya Mourya</a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="research.html" aria-current="page">Research</a><a href="experiments.html">Experiments</a><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="open-source.html">Open source</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
+<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html" aria-current="page">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content"><article><div class="kicker"><a href="research.html">Research</a> <span>/</span> Simulation</div><h1>When the wheels lie</h1><p class="lead">What did the third sensor buy? On this route, four millimetres.</p><p>A wheel encoder counts rotation. It takes an assumption about traction to turn that count into distance. Give the robot six brief episodes of slip and the encoder can describe a journey the chassis never took.</p>
@@ -29,5 +30,5 @@
 <p>The gyro gets much more weight than the wheel yaw estimate in this filter. Once it corrects most of the heading error, the extra differential LiDAR observation has a large assigned covariance. It gets little say in this particular estimate.</p>
 <p>There is a tempting headline in the difference between 0.761 m and 0.134 m. It would give LiDAR credit for a correction the IMU had largely made already. The middle row is the useful one.</p>
 <p>These are reported results from a two-dimensional Python simulation. The next experiment is to change the noise assumptions and repeat the comparison on a recorded run.</p><div class="links"><a href="https://github.com/adityamourya-hub/lidar_imu_sensor/tree/15b943b048bb283d89036b61793f2d2e9296a5f5">Source and metrics</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="sixteen.html">How much fits in 16 MiB?</a></div></main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>
