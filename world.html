@@ -1,29 +1,42 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What makes a world model physically wrong? · Aditya Mourya</title>
-<meta name="description" content="A plausible next frame is a weak alibi. Give the model a longer future.">
-<meta property="og:title" content="What makes a world model physically wrong? · Aditya Mourya">
-<meta property="og:description" content="A plausible next frame is a weak alibi. Give the model a longer future.">
-<meta property="og:type" content="website">
+<title>Evaluating a model of physical motion · Aditya Mourya</title>
+<meta name="description" content="I want to separate three sources of error in predictions of motion. The input can omit part of the state, the numerical solver can drift, or the learned dynamics can be wrong.">
+<meta property="og:title" content="Evaluating a model of physical motion · Aditya Mourya">
+<meta property="og:description" content="I want to separate three sources of error in predictions of motion. The input can omit part of the state, the numerical solver can drift, or the learned dynamics can be wrong.">
+<meta property="og:type" content="article">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html" aria-current="page">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html" aria-current="location">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><article><div class="kicker"><a href="writing.html">Writing</a> <span>/</span> Research proposal</div><h1>What makes a world model physically wrong?</h1><p class="lead">A plausible next frame is a weak alibi. Give the model a longer future.</p><p>Suppose a predicted pendulum passes through its lowest point at the right time, with the right speed. A single frame is excellent. A hundred frames later the pendulum has gained energy and the period is drifting. Which evaluation would have caught it?</p>
-<h2>Start with a case that can be solved</h2>
-<p>Generate trajectories for a small-angle oscillator with known initial position and velocity. Hold out entire initial conditions before creating any training windows. Use the analytic solution as ground truth. Compare a constant-velocity extrapolation, a numerical integrator and a learned predictor at the same step size.</p>
-<h2>Report the failure at several distances</h2>
-<p>At one, five, ten and twenty steps, report state error and relative energy drift. Include a deliberately wrong-frequency rotation. Its energy score is perfect, so a benchmark that ranks it above the analytic solution has exposed its own blind spot.</p>
-<p>The first result I want is a map of failure over time. A leaderboard can wait. This is a proposed comparison. The linked examples demonstrate the numerical controls only.</p><div class="links"><a href="geometry.html">Wrong-frequency control</a><a href="energy.html">Integrator comparison</a><a href="https://arxiv.org/abs/1906.01563">Hamiltonian Neural Networks</a></div></article><div class="next">Read next &nbsp;<a href="one-microsecond.html">Can one microsecond erase a spike?</a></div></main>
+<main id="content">
+<article><div class="kicker"><a href="writing.html">Writing</a> <span>/</span> Research proposal</div><h1>Evaluating a model of physical motion</h1><p class="lead">I want to separate three sources of error in predictions of motion. The input can omit part of the state, the numerical solver can drift, or the learned dynamics can be wrong.</p>
+<h2>Starting with position alone</h2>
+<p>Consider two unit oscillators at position zero. One starts with velocity +1 and the other with −1. A single position measurement is identical for both. A quarter of a period later their positions are +1 and −1.</p>
+<form id="lab" class="lab" data-test="motion-state" hidden>
+<div class="controls"><label>Time in one period <output for="percent">25%</output><input id="percent" name="percent" type="range" min="0" max="100" value="25" step="1" data-unit="%"></label></div>
+<div class="readout" aria-live="polite"></div>
+<div class="lab-actions"><button type="reset">Reset</button></div>
+<p class="small">Both start at position zero. The initial velocities are +1 and −1. The positions come from the analytic solution.</p></form>
+<noscript><p class="small">The interactive controls need JavaScript. The example and its assumptions are described in the text.</p></noscript>
+<p>Halfway through the cycle both positions are zero again. A comparison at that instant alone would miss the velocity difference. I would therefore test a position-only model separately from one given both position and velocity.</p>
+<h2>Proposed comparison</h2>
+<p>I would hold out entire initial conditions before creating any training windows. For the full-state case I would compare constant-velocity extrapolation, a numerical integrator and a learned predictor at the same step size. The analytic solution provides a reference.</p>
+<p>At one, five, ten and twenty steps I would report position and velocity error alongside relative energy drift. I would also run the solver on the exact derivative at half the step size, keeping the comparison times fixed.</p>
+<h2>Interpreting the result</h2>
+<p>A deliberately wrong-frequency rotation preserves energy. It should still score poorly on trajectory error as its phase drifts. I would use state error to compare predictions and energy drift to diagnose a particular failure.</p>
+<p>The controls here compute analytic paths. The learned-model comparison remains a proposal.</p>
+<div class="links"><a href="geometry.html">Wrong-frequency control</a><a href="energy.html">Integrator comparison</a><a href="https://arxiv.org/abs/1906.01563">Hamiltonian Neural Networks</a></div></article><div class="next">Related &nbsp;<a href="geometry.html">Phase error at constant energy</a></div>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

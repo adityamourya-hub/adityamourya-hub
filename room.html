@@ -1,34 +1,40 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The room knew the answer · Aditya Mourya</title>
-<meta name="description" content="Could a Wi-Fi activity classifier be recognizing the room in which the activity was recorded?">
-<meta property="og:title" content="The room knew the answer · Aditya Mourya">
-<meta property="og:description" content="Could a Wi-Fi activity classifier be recognizing the room in which the activity was recorded?">
-<meta property="og:type" content="website">
+<title>Testing for room bias in Wi-Fi activity recognition · Aditya Mourya</title>
+<meta name="description" content="I want to test whether a Wi-Fi activity classifier can recognise walking and sitting in a room that it has never seen during training.">
+<meta property="og:title" content="Testing for room bias in Wi-Fi activity recognition · Aditya Mourya">
+<meta property="og:description" content="I want to test whether a Wi-Fi activity classifier can recognise walking and sitting in a room that it has never seen during training.">
+<meta property="og:type" content="article">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html" aria-current="page">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html" aria-current="location">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><article><div class="kicker"><a href="writing.html">Writing</a> <span>/</span> Proposed protocol</div><h1>The room knew the answer</h1><p class="lead">Could a Wi-Fi activity classifier be recognizing the room in which the activity was recorded?</p><p>A random split of overlapping recording windows can place almost the same motion on both sides of the evaluation. A classifier can also exploit recurring features of a room if the label distribution changes with location.</p>
-<h2>A cheap negative control</h2>
-<p>Imagine two rooms and two activities. The activities are equally common overall. In room A, walking dominates. In room B, sitting dominates. A rule that only knows the room can do quite well.</p>
+<main id="content">
+<article><div class="kicker"><a href="writing.html">Writing</a> <span>/</span> Proposed evaluation</div><h1>Testing for room bias in Wi-Fi activity recognition</h1><p class="lead">I want to test whether a Wi-Fi activity classifier can recognise walking and sitting in a room that it has never seen during training.</p>
+<h2>A constructed example</h2>
+<p>The dataset below has two rooms with 100 examples each. Walking is more frequent in A, sitting in B. The two activities are equally common overall. A rule that always predicts the more frequent activity for each room reaches 90% at the default setting using location alone.</p>
 <form id="lab" class="lab" data-test="room" hidden>
 <div class="controls"><label>Dominant activity per room <output for="skew">90%</output><input id="skew" name="skew" type="range" min="50" max="100" step="5" value="90" data-unit="%"></label></div>
 <div class="readout" aria-live="polite"></div>
 <div class="lab-actions"><button type="reset">Reset</button></div>
 <p class="small">Each room has 100 examples. A third, balanced room has equal counts and no useful location cue.</p></form>
-<h2>A test for the real system</h2>
-<p>Collect both activities in every room with participants who have consented. Split by recording session before creating windows. Report one within-room evaluation and another that withholds an entire room. Keep participants balanced or run a separate held-out-person test.</p>
-<p>I would publish the group IDs, counts and confusion matrices alongside accuracy. Until those recordings exist, the numbers above describe the constructed example alone.</p><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="deadline.html">The cost of a missed deadline</a></div></main>
+<noscript><p class="small">The interactive controls need JavaScript. The example and its assumptions are described in the text.</p></noscript>
+<p>A third room with equal counts gives a fixed prediction 50% accuracy. These figures describe the constructed data. I haven’t collected recordings for this study.</p>
+<h2>Two checks on the data split</h2>
+<p>First I would split by recording session before creating windows. Otherwise samples from one recording can appear on both sides of the split.</p>
+<p>Even with separate sessions, the room might predict the label. I would record both activities in each room with participants’ consent and compare a within-room evaluation with one that holds out an entire room. I would balance participants across rooms or run a separate held-out-person test.</p>
+<p>The report would include group IDs, counts and confusion matrices alongside accuracy.</p>
+</article><div class="next">Related &nbsp;<a href="forecast.html">Forecasting 15-minute gold returns</a></div>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

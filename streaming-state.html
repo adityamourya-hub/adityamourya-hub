@@ -1,37 +1,41 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What a filter forgets · Aditya Mourya</title>
-<meta name="description" content="Move the end of a buffer. If a spike moves with it, the software has become part of the signal.">
-<meta property="og:title" content="What a filter forgets · Aditya Mourya">
-<meta property="og:description" content="Move the end of a buffer. If a spike moves with it, the software has become part of the signal.">
-<meta property="og:type" content="website">
+<title>Testing signal processing across block sizes · Aditya Mourya</title>
+<meta name="description" content="I checked whether splitting a signal into blocks changed any of the filtered values, power estimates or spike decisions in FlashRT.">
+<meta property="og:title" content="Testing signal processing across block sizes · Aditya Mourya">
+<meta property="og:description" content="I checked whether splitting a signal into blocks changed any of the filtered values, power estimates or spike decisions in FlashRT.">
+<meta property="og:type" content="article">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html" aria-current="page">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html" aria-current="location">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><article><div class="kicker"><a href="research.html">Research</a> <span>/</span> CPU experiment</div><h1>What a filter forgets</h1><p class="lead">Move the end of a buffer. If a spike moves with it, the software has become part of the signal.</p><p>A sensor produces a stream. A program receives parcels. I wanted to know whether FlashRT could tell where one parcel ended and the next began.</p>
-<p>I sent one second of 30 Hz, 1 kHz and 10 kHz sinusoids through three channels sampled at 30 kHz. First I processed all 30,000 frames at once. Then I divided the same input into blocks and compared every filtered value, power estimate and spike flag.</p>
+<main id="content">
+<article><div class="kicker"><a href="projects.html">Projects</a> <span>/</span> FlashRT · C++20</div><h1>Testing signal processing across block sizes</h1><p class="lead">I checked whether splitting a signal into blocks changed any of the filtered values, power estimates or spike decisions in FlashRT.</p>
+<h2>Input and reference</h2>
+<p>I generated one second of three sinusoids at 30 Hz, 1 kHz and 10 kHz. Each channel was sampled at 30 kHz. I processed all 30,000 frames in one call, then repeated the run at ten block sizes.</p>
+<p>With the same processing state across calls, every result matched the continuous run across all 90,000 channel samples. The controls show measurements from Linux x86-64 with GCC 14.2 and C++20.</p>
 <form id="lab" class="lab" data-test="chunks" hidden>
-<div class="controls"><label>Frames per block<select name="width"><option value="1">1</option><option value="7">7</option><option value="32">32</option><option value="64">64</option><option value="123">123</option><option value="128" selected>128</option><option value="256">256</option><option value="1024">1024</option><option value="4096">4096</option><option value="30000">30000</option></select></label><label>Between blocks<select name="state"><option value="kept">Keep state</option><option value="reset" selected>Reset state</option></select></label></div>
+<div class="controls"><label>Frames per block<select name="width"><option value="1">1</option><option value="7">7</option><option value="32">32</option><option value="64">64</option><option value="123">123</option><option value="128" selected>128</option><option value="256">256</option><option value="1024">1024</option><option value="4096">4096</option><option value="30000">30000</option></select></label><label>Between blocks<select name="state"><option value="kept" selected>Keep state</option><option value="reset">Reset state</option></select></label></div>
 <div class="readout" aria-live="polite"></div>
 <div class="lab-actions"><button type="reset">Reset</button></div>
-<p class="small">Differences from the full stream, out of 90,000 channel samples. Choose “Keep state” to see the normal path.</p></form>
-<h2>Make the test fail</h2>
-<p>Keeping one front end alive across calls gave zero differences at all ten block sizes. For the control, I constructed a fresh front end at each boundary. At 128 frames per block, 1,424 of 90,000 spike flags changed. Running a single block makes the two cases coincide again.</p>
-<p>A reset erases three kinds of history together. The filter forgets its delay values, the threshold loses its estimate of background power, and the detector can fire before its old refractory interval would have expired. To isolate the culprit I would reset each component separately.</p>
-<h2>What the result covers</h2>
-<p>This tests numerical continuity on one CPU build. The reference is the same implementation given a contiguous input. A defect common to both runs would escape this test. The controls display recorded measurements from Linux x86-64, GCC 14.2 and C++20.</p>
-<pre>g++ -std=c++20 -O2 -I/path/to/flash/include chunks.cpp -o chunks
-./chunks &gt; chunks.csv</pre><div class="links"><a href="data/chunks.cpp">C++ test</a><a href="data/chunks.csv">Results CSV</a><a href="https://github.com/adityamourya-hub/-FlashRT/tree/30a4037fafb0d4281a9157e17377105a60478a42">FlashRT revision</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="wheel-slip.html">When the wheels lie</a></div></main>
+<p class="small">Differences from the full stream, out of 90,000 channel samples. Resetting state is the control run.</p></form>
+<noscript><p class="small">The interactive controls need JavaScript. The example and its assumptions are described in the text.</p></noscript>
+<h2>Resetting the state</h2>
+<p>For the control run I constructed a fresh processor at each boundary. At 128 frames per block, 1,424 spike decisions changed. With a single block there was no boundary to reset and both runs agreed.</p>
+<p>The reset clears the filter’s delay values, the estimate of background power and the detector’s refractory interval. I would reset these separately to find out how much each contributes to the differences.</p>
+<h2>Scope</h2>
+<p>This test covers continuity on one CPU build. The reference uses the same implementation as the block test, so a defect shared by both paths could pass.</p>
+<div class="links"><a href="data/chunks.cpp">C++ test</a><a href="data/chunks.csv">Results CSV</a><a href="https://github.com/adityamourya-hub/-FlashRT/tree/30a4037fafb0d4281a9157e17377105a60478a42">FlashRT revision</a></div></article><div class="next">Related &nbsp;<a href="deadline.html">Scheduling sensor updates against a deadline</a></div>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

@@ -60,7 +60,7 @@ function bookingExample(start, locked) {
   const blocked = start === 0 || (overlap > 0 && locked);
   const note = !overlap ? 'Both appointments fit. The first ends by the time the second begins.'
     : locked ? 'B checks the calendar after A commits and finds the overlap.'
-    : start === 0 ? 'The identical start times trip the unique constraint. Move B to 10:30 to bypass it.'
+    : start === 0 ? 'The unique constraint rejects identical start times. It allows different start times.'
     : 'Both checks see a free slot. The start times differ, so the unique constraint lets both through.';
   const fmt = m => (m < 60 ? '10:' : '11:') + String(m % 60).padStart(2, '0');
   const line = (key, begin, duration, conflict) =>
@@ -84,7 +84,7 @@ function parcelReplay(policy) {
   const detail = policy === 'stop'
     ? 'Three crossings dropped. The one at 18.1 s was a real parcel. The duplicate at 9.3 s remains.'
     : policy === 'audit' ? 'The count at 18.1 s is back and the duplicate at 9.3 s is gone. One mailer is still missing.'
-    : 'The hand count was eight. Watch what happens to the crossing at 18.1 s when you change the rule.';
+    : 'The manual count was eight. The crossing at 18.1 s is valid.';
   return show(total+' crossings kept', '<div class="crossings">'+times+'</div>'+detail);
 }
 
@@ -120,6 +120,13 @@ function result(test,p){
       const o={0:[80,100,100],80:[17,31,43],90:[8,16,24]}[p.cloud][j];
       return show('Radar '+[58,87,96][j]+'% · Optical '+o+'%','Window of '+p.hours+' hours. Rounded values from Table 3.');
     }
+    case 'motion-state':{
+      const raw=Math.sin(2*Math.PI*p.percent/100);
+      const x=Math.abs(raw)<1e-12?0:raw;
+      return show('Position difference '+(2*Math.abs(x)).toFixed(3),
+        'Initial velocity +1 gives position '+x.toFixed(3)+
+        '. Initial velocity −1 gives position '+(-x).toFixed(3)+'.');
+    }
     case 'energy':{
       const h=p.step/100;
       let q=1,v=0,x=1,y=0;
@@ -127,7 +134,7 @@ function result(test,p){
       const fmt=n=>Math.abs(n)>1e5?n.toExponential(3):n.toFixed(3);
       return show('Forward Euler '+fmt((q*q+v*v-1)*100)+'%','Symplectic Euler '+fmt((x*x+y*y-1)*100)+'%. Step '+h+' over '+(p.steps*h).toFixed(2)+' time units.');
     }
-    case 'drift':return show((p.bias*p.time**2/2000).toFixed(3)+' m of apparent travel','Signed velocity error '+(p.bias*p.time/1000).toFixed(3)+' m/s.');
+    case 'drift':return show((p.bias*p.time**2/2000).toFixed(3)+' m of displacement error','Signed velocity error '+(p.bias*p.time/1000).toFixed(3)+' m/s.');
     case 'replay':{
       let x=0,v=0;
       for(let i=1;i<=p.stop;i++){v+=Number(i===p.fault);x+=v}
@@ -139,13 +146,13 @@ function result(test,p){
       const x=p.xx>>3,y=p.yy>>3;
       return show('Neuron '+(y*16+x),'Patch column '+x+', row '+y+'. Pixels '+(8*x)+'–'+(8*x+7)+' horizontally and '+(8*y)+'–'+(8*y+7)+' vertically.');
     }
-    case 'motion':return show((p.direction*1000/p.delay).toFixed(1)+' pixels per second',(p.direction>0?[0,1,2,3]:[3,2,1,0]).map((x,i)=>'x='+x+' at '+i*p.delay+' ms').join(' · '));
+    case 'motion':return show((p.direction*1000/p.delay).toFixed(1)+' pixels per second for a single edge',(p.direction>0?[0,1,2,3]:[3,2,1,0]).map((x,i)=>'x='+x+' at '+i*p.delay+' ms').join(' · '));
     case 'geometry':{
       const turns=p.rate*p.cycles/100;
       return show('State error '+(2*Math.abs(Math.sin(Math.PI*turns))).toFixed(3)+' of 2','Energy error 0%. Accumulated phase difference '+(turns*360).toFixed(1)+'°.');
     }
     case 'carrier':return show(p.depth?'Sidebands at '+(220-p.mod)+' and '+(220+p.mod)+' Hz':'Only the 220 Hz carrier','Envelope depth '+p.depth+'%.');
-    case 'score':return p.key==='id'?show('1 of 2 correct','A has a prediction. B is unknown.'):show('2 of 2 credited','A and B both use the only prediction. The missing answer is invisible.');
+    case 'score':return p.key==='id'?show('1 of 2 correct','A has a prediction. B is unknown.'):show('2 of 2 credited','A and B both use the only prediction. B has no recorded prediction.');
     case 'pack':{
       const v=(p.lo&15)|((p.hi&15)<<4), signed=n=>n>7?n-16:n;
       return show('0x'+v.toString(16).toUpperCase().padStart(2,'0')+' · '+v.toString(2).padStart(8,'0'),'Decoded low '+signed(v&15)+', high '+signed(v>>4)+'.');

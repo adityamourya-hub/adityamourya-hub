@@ -1,33 +1,39 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The first divergent frame · Aditya Mourya</title>
-<meta name="description" content="Two simulations disagree at the end of a run. The useful evidence is usually much earlier.">
-<meta property="og:title" content="The first divergent frame · Aditya Mourya">
-<meta property="og:description" content="Two simulations disagree at the end of a run. The useful evidence is usually much earlier.">
-<meta property="og:type" content="website">
+<title>Comparing simulation runs frame by frame · Aditya Mourya</title>
+<meta name="description" content="I compared a TypeScript simulation with its Go bridge for 720 frames. The outputs matched. A separate pair of trace generators in the engine directory still disagree on the same seed.">
+<meta property="og:title" content="Comparing simulation runs frame by frame · Aditya Mourya">
+<meta property="og:description" content="I compared a TypeScript simulation with its Go bridge for 720 frames. The outputs matched. A separate pair of trace generators in the engine directory still disagree on the same seed.">
+<meta property="og:type" content="article">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Numerical experiment</div><h1>The first divergent frame</h1><p class="lead">Two simulations disagree at the end of a run. The useful evidence is usually much earlier.</p><p>Give two copies of a tiny integrator identical initial conditions. On one frame, add one unit of acceleration to the second copy. For both copies, add acceleration to velocity and velocity to position. After that frame the input streams agree again.</p>
+<main id="content">
+<article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Simulation</div><h1>Comparing simulation runs frame by frame</h1><p class="lead">I compared a TypeScript simulation with its Go bridge for 720 frames. The outputs matched. A separate pair of trace generators in the engine directory still disagree on the same seed.</p>
+<h2>Locating a mismatch</h2>
+<p>This example runs two copies of a small integer simulation for 120 frames. Both start at rest. On one frame the second receives one extra unit of acceleration. Each step adds acceleration to velocity, then adds velocity to position.</p>
 <form id="lab" class="lab" data-test="replay" hidden>
 <div class="controls"><label>Change input at frame <output for="fault">33</output><input id="fault" name="fault" type="range" min="1" max="120" step="1" value="33" data-unit=""></label><label>Inspect frame <output for="stop">60</output><input id="stop" name="stop" type="range" min="1" max="120" step="1" value="60" data-unit=""></label></div>
 <div class="readout" aria-live="polite"></div>
 <div class="lab-actions"><button type="reset">Reset</button></div>
 <p class="small">Both copies start at rest and run for 120 frames.</p></form>
-<h2>The useful diff</h2>
-<p>At the first mismatch, velocity and position differ by one. A hundred frames later the position gap has grown and the input responsible is long gone. Looking only at the final position forces a search through the entire history.</p>
-<p>For a real replay system I would record the seed, input sequence, fixed step and a digest of a canonical state at each frame. After locating the first different digest, inspect individual state fields. A digest locates the discrepancy. It cannot tell which implementation is correct.</p>
-<p>The control uses exact small integers and a deliberate disturbance. Testing TypeScript against Go is a separate repository check.</p><div class="links"><a href="https://github.com/adityamourya-hub/world-trainer">World Trainer</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="room.html">The room knew the answer</a></div></main>
+<noscript><p class="small">The interactive controls need JavaScript. The example and its assumptions are described in the text.</p></noscript>
+<p>At the first mismatch, both position and velocity differ by one. The inputs agree again on the next frame, but the velocity difference remains. After another hundred frames the position difference has grown by a hundred units.</p>
+<h2>Comparing implementations</h2>
+<p>I would record the seed, input sequence and time step, then compare a digest of the same state fields in the same order on each frame. Once the first digest differs, I can inspect the individual fields and the input that preceded them.</p>
+<p>The browser introduces a known disturbance. The cause of the disagreement in the separate engine generators remains open.</p>
+<div class="links"><a href="https://github.com/adityamourya-hub/world-trainer">World Trainer</a></div></article><div class="next">Related &nbsp;<a href="booking.html">Preventing overlapping bookings in SQLite</a></div>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

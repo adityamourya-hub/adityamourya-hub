@@ -1,37 +1,44 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditya Mourya · Machine learning and software engineering</title>
-<meta name="description" content="Aditya Mourya, engineering student at NSUT in Delhi. Machine learning, backend development and C++ systems. Read the code, try the experiments or get in touch.">
-<meta property="og:title" content="Aditya Mourya · Machine learning and software engineering">
-<meta property="og:description" content="Aditya Mourya, engineering student at NSUT in Delhi. Machine learning, backend development and C++ systems. Read the code, try the experiments or get in touch.">
+<title>Aditya Mourya · Electronics and machine learning</title>
+<meta name="description" content="Aditya Mourya studies electronics at NSUT in Delhi. Selected work in sensor data, machine learning, C++ and open-source software.">
+<meta property="og:title" content="Aditya Mourya · Electronics and machine learning">
+<meta property="og:description" content="Aditya Mourya studies electronics at NSUT in Delhi. Selected work in sensor data, machine learning, C++ and open-source software.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body class="home">
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html" aria-current="page">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><div class="intro">
+<main id="content">
+<div class="intro">
 <h1>Aditya Mourya</h1>
-<p>I study electronics at <a href="https://www.nsut.ac.in/">NSUT in Delhi</a> and write software in Python and C++. I’m looking for internships and early-career roles in <strong>machine learning</strong> and <strong>software engineering</strong>.</p>
-<p>One of my favourite bugs starts with “tell me a joke”. I gave the Hermes evaluator two copies of that prompt and just one recorded answer. It gave me 2/2. Here’s <a href="score.html">why it counted the answer twice</a> and how I fixed it.</p>
-<div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://www.linkedin.com/in/aditya-mourya-665387215/">LinkedIn</a><a href="Aditya-Mourya.pdf">Résumé</a></div>
-</div>
+<p>I study electronics at <a href="https://www.nsut.ac.in/">NSUT</a> and write software to test how reliably machine learning systems interpret sensor data.</p>
+<p>At NSUT’s Advanced CASP Research Lab, I built an <a href="casp.html">FPGA interface for an event camera</a>. I also contribute to <a href="open-source.html">Nous Research’s Hermes project</a>. I fixed a bug that let one prediction count towards two test cases.</p>
+<div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://www.linkedin.com/in/aditya-mourya-665387215/">LinkedIn</a><a href="Aditya-Mourya.pdf">CV (PDF)</a></div></div>
 <section><div class="section-head"><h2>Selected work</h2><a href="projects.html">All projects <span aria-hidden="true">→</span></a></div>
-<ul class="work"><li><div class="category">Machine learning</div><div><h3><a href="forecast.html">The forecast that lost to zero</a></h3><p>I compared seven models on 222,203 forecasts of gold returns. Change how you measure error and the autoencoder edges past a forecast of zero.</p></div></li><li><div class="category">Backend engineering</div><div><h3><a href="booking.html">Two callers, one calendar</a></h3><p>Two callers can pick different start times and still double-book the same person. I tested my FastAPI service with ten simultaneous requests.</p></div></li><li><div class="category">Computer vision</div><div><h3><a href="parcels.html">Eight parcels, ten counts</a></h3><p>My OpenCV tracker counted all 14 boxes in the synthetic clip. On real footage it counted the same black mailer twice, half a second apart.</p></div></li><li><div class="category">C++ systems</div><div><h3><a href="streaming-state.html">What a filter forgets</a></h3><p>I fed the same signal to FlashRT in ten different block sizes. Rebuilding the filter every 128 frames changed 1,424 spike decisions.</p></div></li></ul></section>
-<section><div class="section-head"><h2>Open source</h2><a href="open-source.html">Contributions <span aria-hidden="true">→</span></a></div>
-<p>Two of my changes landed in <a href="https://github.com/NousResearch/hermes-agent-self-evolution/pull/327">Nous Research’s Hermes evaluation code</a>. I’ve also proposed changes to how <a href="https://github.com/huggingface/diffusers/pull/15638">Hugging Face Diffusers</a> selects layers and how <a href="https://github.com/pytorch/executorch/pull/26776">PyTorch ExecuTorch</a> packs 4-bit weights.</p>
-</section>
-<section><h2>After hours</h2>
-<p>I make music as <a href="sound.html">OPATE</a>. For <a href="ten-events.html">Ten Events</a>, I stretched a millisecond of sensor activity into a rhythm. You can listen to the input, then hear what the neuron kept.</p>
-<p>I’m also trying to work out <a href="new-sense.html">how long it would take to learn a new sense</a>.</p></section></main>
+<ul class="work"><li><div class="category">Computer vision</div><div><h3><a href="parcels.html">Parcel tracking on a conveyor belt</a></h3><p>The tracker counted all 14 parcels in a synthetic clip. On real footage, I traced ten reported crossings to eight parcels, three extra counts and one miss.</p></div></li>
+<li><div class="category">C++ systems</div><div><h3><a href="streaming-state.html">Testing signal processing across block sizes</a></h3><p>FlashRT produced identical results at ten block sizes. As a control, I reset its state every 128 frames. That changed 1,424 of 90,000 spike decisions.</p></div></li>
+<li><div class="category">Machine learning</div><div><h3><a href="forecast.html">Forecasting 15-minute gold returns</a></h3><p>I compared seven models with a forecast of zero across 232 test windows. Zero had the lowest root mean squared error. An autoencoder with ridge regression narrowly led on mean absolute error.</p></div></li>
+<li><div class="category">Backend software</div><div><h3><a href="booking.html">Preventing overlapping bookings in SQLite</a></h3><p>I tested a booking API with ten concurrent requests for the same practitioner. One booking succeeded and nine returned a conflict. I also checked what happened when appointments overlapped but started at different times.</p></div></li>
+</ul></section><section><div class="section-head"><h2>Engineering notes</h2><a href="writing.html">All writing <span aria-hidden="true">→</span></a></div>
+<ul class="items">
+<li><div class="row"><h3><a href="score.html">Matching Hermes predictions to request IDs</a></h3><small>Open source</small></div></li>
+<li><div class="row"><h3><a href="one-microsecond.html">Spike timing at a clock boundary</a></h3><small>Digital design</small></div></li>
+<li><div class="row"><h3><a href="drift.html">Position error from accelerometer bias</a></h3><small>Inertial sensing</small></div></li>
+</ul></section>
+<section><h2>Elsewhere</h2>
+<p>I make music as <a href="sound.html">OPATE</a>. For <i>Ten Events</i>, I used a short sequence of simulated camera events to set the timing of the notes.</p>
+<p>I’m open to collaborating on sensor data, model evaluation and systems software. <a href="mailto:aditya.mourya.ug22@nsut.ac.in">Get in touch</a> or see <a href="now.html">what I’m working on</a>.</p></section>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

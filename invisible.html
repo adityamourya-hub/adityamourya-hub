@@ -1,32 +1,39 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A carrier you can hear · Aditya Mourya</title>
-<meta name="description" content="A slow oscillation becomes audible as a change in the loudness of a tone.">
-<meta property="og:title" content="A carrier you can hear · Aditya Mourya">
-<meta property="og:description" content="A slow oscillation becomes audible as a change in the loudness of a tone.">
-<meta property="og:type" content="website">
+<title>Amplitude modulation of a 220 Hz tone · Aditya Mourya</title>
+<meta name="description" content="I multiplied a 220 Hz sine wave by a slower signal to change its loudness. The modulation rate and depth can be adjusted independently.">
+<meta property="og:title" content="Amplitude modulation of a 220 Hz tone · Aditya Mourya">
+<meta property="og:description" content="I multiplied a 220 Hz sine wave by a slower signal to change its loudness. The modulation rate and depth can be adjusted independently.">
+<meta property="og:type" content="article">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Sound study</div><h1>A carrier you can hear</h1><p class="lead">A slow oscillation becomes audible as a change in the loudness of a tone.</p><p>Start with a 220 Hz sine. Multiply it by a second, slower signal whose value moves between zero and one. At two cycles per second the ear can follow the changing level. At faster rates the same operation begins to alter the texture of the tone.</p>
+<main id="content">
+<article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Sound · OPATE</div><h1>Amplitude modulation of a 220 Hz tone</h1><p class="lead">I multiplied a 220 Hz sine wave by a slower signal to change its loudness. The modulation rate and depth can be adjusted independently.</p>
+<p>At two cycles per second, individual changes in volume are easy to follow. As the rate increases, the extra frequencies become easier to hear as part of the tone.</p>
 <form id="lab" class="lab" data-test="carrier" hidden>
 <div class="controls"><label>Modulation rate <output for="mod">4 Hz</output><input id="mod" name="mod" type="range" min="1" max="80" step="1" value="4" data-unit=" Hz"></label><label>Depth <output for="depth">85%</output><input id="depth" name="depth" type="range" min="0" max="100" step="5" value="85" data-unit="%"></label></div>
 <div class="readout" aria-live="polite"></div>
 <div class="lab-actions"><button type="button" class="play">Play sound</button><button type="reset">Reset</button></div>
 <p class="small">Three-second tone with a short fade at each end. Start at low volume.</p></form>
-<h2>Where the extra tones come from</h2>
-<p>Multiplying two cosines produces terms at the sum and difference of their frequencies. An envelope with a constant component also keeps the carrier. At 30 Hz modulation the three components sit at 190, 220 and 250 Hz.</p>
-<p>This little synthesizer uses the same arithmetic that appears in amplitude modulation. Everything is synthesized locally. There is no receiver or live radio feed.</p><div class="links"><a href="sound.html">More sound studies</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="score.html">How one prediction scored twice</a></div></main>
+<noscript><p class="small">The interactive controls need JavaScript. The example and its assumptions are described in the text.</p></noscript>
+<h2>Depth</h2>
+<p>At zero depth the carrier plays on its own. At the default 85% depth the envelope ranges from 0.15 to 1 before the short fade at either end. At full depth it ranges from zero to one.</p>
+<h2>Frequencies</h2>
+<p>Multiplying two sinusoids produces components at the sum and difference of their frequencies. The constant part of the envelope retains the original carrier. At 30 Hz modulation with non-zero depth, the three components are 190, 220 and 250 Hz.</p>
+<p>The browser synthesises the tone locally. This example uses no receiver or radio feed.</p>
+<div class="links"><a href="sound.html">More sound studies</a></div></article><div class="next">Related &nbsp;<a href="ten-events.html">Sonifying event camera data</a></div>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

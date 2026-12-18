@@ -1,24 +1,34 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sound · Aditya Mourya</title>
-<meta name="description" content="Listening to the timing of neural spikes. Short pieces and experiments by Aditya Mourya, who makes music as OPATE.">
+<meta name="description" content="Music by OPATE and interactive demonstrations of timing, thresholds and amplitude modulation.">
 <meta property="og:title" content="Sound · Aditya Mourya">
-<meta property="og:description" content="Listening to the timing of neural spikes. Short pieces and experiments by Aditya Mourya, who makes music as OPATE.">
+<meta property="og:description" content="Music by OPATE and interactive demonstrations of timing, thresholds and amplitude modulation.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html" aria-current="location">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><h1>Sound</h1><p class="lead">I make music as OPATE. Here I keep the small experiments that sit between an instrument and a measurement.</p><section><h2>Ten Events</h2><p>Three takes, four seconds each. First the sensor input, then the spikes at thresholds of 1,024 and 512. Time is stretched 3,000 times.</p><audio controls preload="none" src="Ten-Events.mp3" aria-label="Ten Events by Aditya Mourya"></audio></section><ul class="items"><li><div class="row"><a href="ten-events.html">Listen to a neuron</a><small>Sound study</small></div><p>Ten changes in brightness become a rhythm. Move the threshold and some of the notes disappear.</p></li><li><div class="row"><a href="invisible.html">A carrier you can hear</a><small>Sound study</small></div><p>A slow oscillation becomes audible as a change in the loudness of a tone.</p></li><li><div class="row"><a href="new-sense.html">Can we learn a new sense?</a><small>Design essay</small></div><p>If a pulse meant north for a month, would I still have to translate it?</p></li></ul></main>
+<main id="content">
+<h1>Sound</h1><p class="lead">I make music as OPATE. These recordings use timing and frequency to make changes in a signal audible.</p>
+<h2>Ten Events</h2><p>I assigned a pitch to each of two patches in a synthetic event camera recording and stretched time by a factor of 3,000. Each section lasts four seconds.</p>
+<audio controls preload="none" src="Ten-Events.mp3" aria-label="Ten Events by OPATE"></audio>
+<ol class="cues"><li><b>0:00</b> All ten input events.</li><li><b>0:04</b> Two spikes at a threshold of 1,024.</li><li><b>0:08</b> Four spikes at a threshold of 512.</li></ol>
+<h2>Experiments and notes</h2><ul class="items">
+<li><div class="row"><h3><a href="ten-events.html">Sonifying event camera data</a></h3><small>Interactive audio</small></div></li>
+<li><div class="row"><h3><a href="invisible.html">Amplitude modulation of a 220 Hz tone</a></h3><small>Interactive audio</small></div></li>
+<li><div class="row"><h3><a href="new-sense.html">Testing audio cues for direction</a></h3><small>Study design</small></div></li>
+</ul>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

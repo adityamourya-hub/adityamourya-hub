@@ -1,24 +1,51 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Experiments · Aditya Mourya</title>
-<meta name="description" content="Interactive experiments in model evaluation, computer vision, databases, real-time software and signal processing.">
+<meta name="description" content="Interactive experiments in signal processing, machine learning, scheduling, model evaluation and sound.">
 <meta property="og:title" content="Experiments · Aditya Mourya">
-<meta property="og:description" content="Interactive experiments in model evaluation, computer vision, databases, real-time software and signal processing.">
+<meta property="og:description" content="Interactive experiments in signal processing, machine learning, scheduling, model evaluation and sound.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><h1>Experiments</h1><p class="lead">All of these run in your browser. Some use recorded results, others are small simulations. Sound starts when you press play.</p><section><h2>Models and software</h2><ul class="items"><li><div class="row"><a href="forecast.html">The forecast that lost to zero</a><small>Machine learning</small></div></li><li><div class="row"><a href="booking.html">Two callers, one calendar</a><small>Backend engineering</small></div></li><li><div class="row"><a href="parcels.html">Eight parcels, ten counts</a><small>Computer vision</small></div></li></ul></section><section><h2>Signals and perception</h2><ul class="items"><li><div class="row"><a href="one-microsecond.html">Can one microsecond erase a spike?</a><small>Simulation</small></div></li><li><div class="row"><a href="ten-events.html">Listen to a neuron</a><small>Sound study</small></div></li><li><div class="row"><a href="decoder.html">From silicon to spikes</a><small>Design note</small></div></li><li><div class="row"><a href="motion.html">Motion without a frame</a><small>Thought experiment</small></div></li><li><div class="row"><a href="invisible.html">A carrier you can hear</a><small>Sound study</small></div></li></ul></section><section><h2>Systems and correctness</h2><ul class="items"><li><div class="row"><a href="streaming-state.html">What a filter forgets</a><small>CPU experiment</small></div></li><li><div class="row"><a href="deadline.html">The cost of a missed deadline</a><small>Scheduling model</small></div></li><li><div class="row"><a href="replay.html">The first divergent frame</a><small>Numerical experiment</small></div></li><li><div class="row"><a href="score.html">How one prediction scored twice</a><small>Code review</small></div></li><li><div class="row"><a href="four-bits.html">Two weights, one byte</a><small>Implementation note</small></div></li><li><div class="row"><a href="sixteen.html">How much fits in 16 MiB?</a><small>Calculation</small></div></li></ul></section><section><h2>Motion and measurement</h2><ul class="items"><li><div class="row"><a href="wheel-slip.html">When the wheels lie</a><small>Simulation</small></div></li><li><div class="row"><a href="drift.html">The stationary wrist</a><small>Calculation</small></div></li><li><div class="row"><a href="assam.html">Mind the revisit gap</a><small>Modelling study</small></div></li><li><div class="row"><a href="energy.html">The pendulum that gains energy</a><small>Numerical experiment</small></div></li><li><div class="row"><a href="geometry.html">The geometry of a false prediction</a><small>Mathematical note</small></div></li><li><div class="row"><a href="room.html">The room knew the answer</a><small>Proposed protocol</small></div></li></ul></section></main>
+<main id="content">
+<h1>Experiments</h1><p class="lead">These experiments run in the browser. Some recalculate a small model as a control changes. Others show measurements from an earlier run. Audio starts only on request.</p><h2>Sensors and electronics</h2><ul class="items">
+<li><div class="row"><h3><a href="one-microsecond.html">Spike timing at a clock boundary</a></h3><small>Simulation</small></div></li>
+<li><div class="row"><h3><a href="decoder.html">Event decoding in Verilog</a></h3><small>Address calculator</small></div></li>
+<li><div class="row"><h3><a href="wheel-slip.html">Robot localisation during wheel slip</a></h3><small>Recorded simulation</small></div></li>
+<li><div class="row"><h3><a href="drift.html">Position error from accelerometer bias</a></h3><small>Error calculator</small></div></li>
+<li><div class="row"><h3><a href="motion.html">Estimating motion from brightness changes</a></h3><small>Synthetic events</small></div></li>
+<li><div class="row"><h3><a href="assam.html">Satellite coverage of floods in Assam</a></h3><small>Recorded model output</small></div></li>
+</ul><h2>Software and inference</h2><ul class="items">
+<li><div class="row"><h3><a href="score.html">Matching Hermes predictions to request IDs</a></h3><small>Example records</small></div></li>
+<li><div class="row"><h3><a href="booking.html">Preventing overlapping bookings in SQLite</a></h3><small>Transaction example</small></div></li>
+<li><div class="row"><h3><a href="streaming-state.html">Testing signal processing across block sizes</a></h3><small>Recorded CPU results</small></div></li>
+<li><div class="row"><h3><a href="deadline.html">Scheduling sensor updates against a deadline</a></h3><small>Scheduling model</small></div></li>
+<li><div class="row"><h3><a href="replay.html">Comparing simulation runs frame by frame</a></h3><small>Simulation</small></div></li>
+<li><div class="row"><h3><a href="four-bits.html">Packing signed 4-bit weights</a></h3><small>Byte calculator</small></div></li>
+<li><div class="row"><h3><a href="sixteen.html">Weight storage in a 16 MiB memory budget</a></h3><small>Memory calculator</small></div></li>
+</ul><h2>Machine learning and dynamics</h2><ul class="items">
+<li><div class="row"><h3><a href="parcels.html">Parcel tracking on a conveyor belt</a></h3><small>Recorded crossings</small></div></li>
+<li><div class="row"><h3><a href="forecast.html">Forecasting 15-minute gold returns</a></h3><small>Recorded scores</small></div></li>
+<li><div class="row"><h3><a href="room.html">Testing for room bias in Wi-Fi activity recognition</a></h3><small>Synthetic data</small></div></li>
+<li><div class="row"><h3><a href="world.html">Evaluating a model of physical motion</a></h3><small>Analytic example</small></div></li>
+<li><div class="row"><h3><a href="geometry.html">Phase error at constant energy</a></h3><small>Analytic comparison</small></div></li>
+<li><div class="row"><h3><a href="energy.html">Energy error in two Euler methods</a></h3><small>Numerical simulation</small></div></li>
+</ul><h2>Sound</h2><ul class="items">
+<li><div class="row"><h3><a href="ten-events.html">Sonifying event camera data</a></h3><small>Audio synthesis</small></div></li>
+<li><div class="row"><h3><a href="invisible.html">Amplitude modulation of a 220 Hz tone</a></h3><small>Audio synthesis</small></div></li>
+</ul>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

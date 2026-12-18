@@ -1,31 +1,34 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Now · Aditya Mourya</title>
-<meta name="description" content="Current engineering interests, music and availability for ML and software roles in New Delhi.">
+<meta name="description" content="Current work on parcel tracking, digital design and open-source software. December 2026.">
 <meta property="og:title" content="Now · Aditya Mourya">
-<meta property="og:description" content="Current engineering interests, music and availability for ML and software roles in New Delhi.">
+<meta property="og:description" content="Current work on parcel tracking, digital design and open-source software. December 2026.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html" aria-current="location">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><h1>Now</h1><p class="kicker">New Delhi · December 2026</p>
-<p>I’m studying electronics and communication engineering at NSUT and looking for internships and early-career roles in machine learning and software engineering.</p>
-<h2>On my desk</h2>
-<p>The conveyor project left me with a deceptively awkward problem. In <a href="parcels.html">one short clip</a> the tracker lost a parcel and counted another twice. The two errors cancel. I want to score each crossing against a specific parcel so I can tell whether a change actually helps.</p>
-<p>I’d also like to replay <a href="one-microsecond.html">two bursts a microsecond apart</a> in my Verilog testbench. I know where the Python reference changes its mind. I want to see the corresponding clock edge in the hardware simulation.</p>
-<h2>Away from the editor</h2>
-<p>I make music as <a href="sound.html">OPATE</a>. Lately I’ve been listening to how a rhythm changes when a sensor drops a note.</p>
-<p><a href="mailto:aditya.mourya.ug22@nsut.ac.in">aditya.mourya.ug22@nsut.ac.in</a></p></main>
+<main id="content">
+<h1>Now</h1>
+<p class="small">New Delhi · Updated 18 December 2026</p>
+<h2>Conveyor tracking</h2>
+<p>In <a href="parcels.html">one recording</a>, a duplicate count and a missed parcel cancel out. Two more false counts remain. I want to match each crossing to a physical parcel and track misses and duplicates separately. The first step is to label the crossing times by hand.</p>
+<h2>FPGA simulation</h2>
+<p>In the Python model, a burst starting at 963 µs produces a spike. At 964 µs it doesn’t. I plan to <a href="one-microsecond.html">replay both inputs</a> in the Verilog testbench and compare the output addresses and clock cycles.</p>
+<h2>Availability</h2>
+<p>I’m looking for internships and early-career roles in machine learning and software engineering. I’m also open to <a href="open-source.html">open-source collaboration</a>.</p>
+<div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="cv.html">CV</a><a href="reading.html">Reading notes</a><a href="sound.html">Sound</a></div>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

@@ -157,3 +157,28 @@ tbody tr:first-child>*{font-weight:700;color:var(--accent)}
 @media print{header,footer,.actions,.next,.controls,.lab-actions,audio{display:none}body{color:#111;background:white}a{color:inherit}main{width:auto;padding:0}article{max-width:none}}
 
 @media print{.home section{margin-top:22px}section li,.lab{break-inside:avoid}}
+
+/* The same reading width is used for project notes and the personal pages. */
+:root{--width:754px}
+h1{font-size:clamp(1.94rem,4vw,2.5rem)}
+main>p,article{max-width:730px}
+main>p.small+h2{margin-top:26px}
+main>p.lead+.items,.cues{margin-top:20px}
+.disclosure{margin-top:28px}
+.cues{list-style:none;padding:0;line-height:1.95}
+.cues b{display:inline-block;min-width:4.7em;font-variant-numeric:tabular-nums}
+.work li{grid-template-columns:152px 1fr;gap:18px}
+.items .row h3 a{color:var(--accent);font-size:1.1rem;line-height:1.43;letter-spacing:-.013em}
+.row small{font-variant-numeric:tabular-nums}
+.items .row{flex-wrap:wrap;row-gap:3px}
+.items p,.work p{text-wrap:pretty}
+.items p{font-size:1.025rem;line-height:1.6}
+.links a{white-space:normal}
+a[aria-current=location]{color:var(--accent)}
+@media(max-width:640px){
+ .home .items li{padding:13px 0}
+ .items small{margin-top:2px}
+ .items p,.work p{font-size:1rem}
+ h1{font-size:1.97rem}
+ .work h3{font-size:1.14rem}
+}

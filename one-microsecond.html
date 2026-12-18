@@ -1,39 +1,43 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can one microsecond erase a spike? · Aditya Mourya</title>
-<meta name="description" content="Four events arrive twenty microseconds apart. Shift the whole burst by a single microsecond and the neuron falls silent.">
-<meta property="og:title" content="Can one microsecond erase a spike? · Aditya Mourya">
-<meta property="og:description" content="Four events arrive twenty microseconds apart. Shift the whole burst by a single microsecond and the neuron falls silent.">
-<meta property="og:type" content="website">
+<title>Spike timing at a clock boundary · Aditya Mourya</title>
+<meta name="description" content="I varied the start time of four synthetic events to see when a discrete decay step changes the output of a spiking neuron.">
+<meta property="og:title" content="Spike timing at a clock boundary · Aditya Mourya">
+<meta property="og:description" content="I varied the start time of four synthetic events to see when a discrete decay step changes the output of a spiking neuron.">
+<meta property="og:type" content="article">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html" aria-current="page">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html" aria-current="location">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><article><div class="kicker"><a href="research.html">Research</a> <span>/</span> Simulation</div><h1>Can one microsecond erase a spike?</h1><p class="lead">Four events arrive twenty microseconds apart. Shift the whole burst by a single microsecond and the neuron falls silent.</p><p>I started with the first four brightness changes in a ten-event camera fixture. They land on the same neuron. Each adds 256 units of charge. At 1,024 the neuron fires and resets. Four events should be enough.</p>
+<main id="content">
+<article><div class="kicker"><a href="research.html">Research</a> <span>/</span> Python simulation</div><h1>Spike timing at a clock boundary</h1><p class="lead">I varied the start time of four synthetic events to see when a discrete decay step changes the output of a spiking neuron.</p>
+<p>Each of the first four events in the ten-event fixture adds 256 units of charge to the same neuron. The events are 20 µs apart. At 1,024 units the neuron emits a spike and resets. The model measures elapsed time in ticks of 1,024 µs.</p>
 <form id="lab" class="lab" data-test="phase" hidden>
 <div class="controls"><label>First event <output for="start">963 µs</output><input id="start" name="start" type="range" min="0" max="1023" step="1" value="963" data-unit=" µs"></label><div class="pair"><button type="button" data-set="963">963 µs</button><button type="button" data-set="964">964 µs</button></div></div>
 <div class="readout" aria-live="polite"></div>
 <div class="lab-actions"><button type="reset">Reset</button></div>
 <p class="small">Four ON events, 20 µs apart. Threshold 1,024. The clock advances every 1,024 µs.</p></form>
-<h2>The clock gets a vote</h2>
-<p>Start at 963 µs. The last event arrives at 1,023 µs, just inside the first tick. All four additions count in full. Start at 964 µs and the last event arrives at 1,024 µs. The model applies one tick of decay before adding that last event.</p>
-<pre>963 µs    768 + 256            = 1,024   fires
-964 µs    768 × 15/16 + 256    =   976   silent</pre>
-<p>The surprising variable is the alignment of two clocks. The sensor reports microseconds. The neuron measures elapsed time in whole ticks.</p>
-<h2>Exhaust the possibilities</h2>
-<p>I tested every integer start offset in one tick, resetting the Python model before each trial. Of 1,024 offsets, 964 fired. The 60 silent cases were consecutive, starting at 964 µs. That interval is exactly as wide as the burst.</p>
-<p>This is a property of the synthetic input and the discrete decay rule. It says nothing about how often a physical camera misses motion. The next check is to replay the boundary pair in the RTL testbench and compare the output addresses.</p>
-<h2>Reproduce</h2>
-<p>Run <code>python3 phase.py /path/to/neuromorphic-lif-pipeline</code> with the linked revision. The script writes one CSV row per offset. The control above computes the same four-event rule locally.</p><div class="links"><a href="data/phase.py">Python sweep</a><a href="data/phase.csv">All 1,024 trials</a><a href="https://github.com/adityamourya-hub/neuromorphic-lif-pipeline/tree/3b274cbe86822b4f04d63f0ed2a3b3c41b596b78">Reference model</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="streaming-state.html">What a filter forgets</a></div></main>
+<noscript><p class="small">The interactive controls need JavaScript. The example and its assumptions are described in the text.</p></noscript>
+<h2>Two adjacent start times</h2>
+<p>With a start time of 963 µs, the fourth event arrives at 1,023 µs. With a start time of 964 µs, it arrives at 1,024 µs. In the second case the model applies a decay step before the final addition.</p>
+<pre>963 µs    768 + 256          = 1,024   spike&#10;964 µs    768 × 15/16 + 256  =   976   no spike</pre>
+<p>The control displays charge before reset. For the first case the CSV records a final charge of zero after reset.</p>
+<h2>All 1,024 start offsets</h2>
+<p>I reset the Python model before each trial and tested every integer offset in one tick. A spike occurred at 964 offsets. The 60 consecutive offsets from 964 to 1,023 µs produced no spike.</p>
+<p>The result depends on the synthetic input and the discrete decay rule. It cannot estimate the frequency of missed motion in camera footage. My next check is to replay both boundary cases in the RTL testbench and compare the output addresses.</p>
+<h2>Reproduction</h2>
+<p>The script writes one CSV row per offset. With the linked revision, the command is <code>python3 phase.py /path/to/neuromorphic-lif-pipeline</code>. The browser calculates the four-event example locally.</p>
+<div class="links"><a href="data/phase.py">Python sweep</a><a href="data/phase.csv">All 1,024 trials</a><a href="https://github.com/adityamourya-hub/neuromorphic-lif-pipeline/tree/3b274cbe86822b4f04d63f0ed2a3b3c41b596b78">Reference model</a></div></article><div class="next">Related &nbsp;<a href="decoder.html">Event decoding in Verilog</a></div>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

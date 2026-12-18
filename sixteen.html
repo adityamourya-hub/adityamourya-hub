@@ -1,33 +1,37 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How much fits in 16 MiB? · Aditya Mourya</title>
-<meta name="description" content="A model can fit perfectly in memory and leave no room to run.">
-<meta property="og:title" content="How much fits in 16 MiB? · Aditya Mourya">
-<meta property="og:description" content="A model can fit perfectly in memory and leave no room to run.">
-<meta property="og:type" content="website">
+<title>Weight storage in a 16 MiB memory budget · Aditya Mourya</title>
+<meta name="description" content="I use a 16 MiB budget to calculate the upper bound on the number of densely packed weights at a given precision.">
+<meta property="og:title" content="Weight storage in a 16 MiB memory budget · Aditya Mourya">
+<meta property="og:description" content="I use a 16 MiB budget to calculate the upper bound on the number of densely packed weights at a given precision.">
+<meta property="og:type" content="article">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="writing.html">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Calculation</div><h1>How much fits in 16 MiB?</h1><p class="lead">A model can fit perfectly in memory and leave no room to run.</p><p>Start with 16 × 1,048,576 bytes. At one bit per weight the arithmetic ceiling is 134,217,728 weights. The last bit of the last byte now belongs to the model. Where does the first input go?</p>
+<main id="content">
+<article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Memory calculation</div><h1>Weight storage in a 16 MiB memory budget</h1><p class="lead">I use a 16 MiB budget to calculate the upper bound on the number of densely packed weights at a given precision.</p>
+<p>There are 16 × 1,048,576 bytes in 16 MiB. At one bit per weight, with no space reserved for anything else, the ceiling is 134,217,728 weights. The default below sets aside 2 MiB, which leaves room for 117,440,512 one-bit weights.</p>
 <form id="lab" class="lab" data-test="memory" hidden>
 <div class="controls"><label>Bits per weight<select name="bits"><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option><option value="16">16</option></select></label><label>Reserved memory <output for="reserved">2 MiB</output><input id="reserved" name="reserved" type="range" min="0" max="15" step="1" value="2" data-unit=" MiB"></label></div>
 <div class="readout" aria-live="polite"></div>
 <div class="lab-actions"><button type="reset">Reset</button></div>
 <p class="small">Assumes dense bit packing with no additional overhead beyond the reserve.</p></form>
-<h2>What the division leaves out</h2>
-<p>A packed array is only one resident of memory. A real implementation may also need group scales, non-quantized layers, scratch buffers, activations and a cache for prior tokens. Alignment can round a small tensor up to a larger allocation.</p>
-<p>For a memory claim I want three measurements on the same build. How many bytes does the file occupy? How much memory is live just after loading? What is the high-water mark while processing a fixed input?</p>
-<p>The arithmetic here is a planning bound for a hypothetical shared budget. It makes no claim about language quality or a measured peak in the linked project.</p><div class="links"><a href="https://github.com/adityamourya-hub/llm-16mb">Low-bit experiments</a><a href="four-bits.html">Try packing two weights</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="ten-events.html">Listen to a neuron</a></div></main>
+<noscript><p class="small">The interactive controls need JavaScript. The example and its assumptions are described in the text.</p></noscript>
+<h2>Runtime memory</h2>
+<p>Group scales, layers kept at higher precision, scratch buffers, activations and the cache for earlier tokens all need storage. Alignment can also increase an allocation.</p>
+<p>I would record the size of the model file, the memory in use immediately after loading and the peak during a fixed input on the same build. The calculator gives a storage bound only. It cannot establish peak memory, language quality or latency for a running model.</p>
+<div class="links"><a href="four-bits.html">Signed packing example</a><a href="open-source.html">ExecuTorch proposal</a></div></article><div class="next">Related &nbsp;<a href="four-bits.html">Packing signed 4-bit weights</a></div>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

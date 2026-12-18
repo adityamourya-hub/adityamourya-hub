@@ -1,32 +1,39 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The geometry of a false prediction · Aditya Mourya</title>
-<meta name="description" content="An orbit can conserve energy perfectly and put the particle on the wrong side of the circle.">
-<meta property="og:title" content="The geometry of a false prediction · Aditya Mourya">
-<meta property="og:description" content="An orbit can conserve energy perfectly and put the particle on the wrong side of the circle.">
-<meta property="og:type" content="website">
+<title>Phase error at constant energy · Aditya Mourya</title>
+<meta name="description" content="A model can conserve an oscillator’s energy exactly while predicting the wrong position and velocity.">
+<meta property="og:title" content="Phase error at constant energy · Aditya Mourya">
+<meta property="og:description" content="A model can conserve an oscillator’s energy exactly while predicting the wrong position and velocity.">
+<meta property="og:type" content="article">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
-<script defer src="main.js?v=3"></script>
+<script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html" aria-current="page">Writing</a><a href="Aditya-Mourya.pdf">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html" aria-current="location">Writing</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
-<main id="content"><article><div class="kicker"><a href="writing.html">Writing</a> <span>/</span> Mathematical note</div><h1>The geometry of a false prediction</h1><p class="lead">An orbit can conserve energy perfectly and put the particle on the wrong side of the circle.</p><p>Consider a unit oscillator. Start at position one with zero velocity. Rotate its state in the phase plane at the wrong angular speed. Every predicted point has exactly the right energy. Its position can be wrong by the entire diameter.</p>
+<main id="content">
+<article><div class="kicker"><a href="writing.html">Writing</a> <span>/</span> Analytic comparison</div><h1>Phase error at constant energy</h1><p class="lead">A model can conserve an oscillator’s energy exactly while predicting the wrong position and velocity.</p>
+<p>Start a unit oscillator at position one and velocity zero. The true state moves along a circle in the position–velocity plane. The prediction follows the same circle at a different angular speed. Both have energy one half at every instant.</p>
 <form id="lab" class="lab" data-test="geometry" hidden>
 <div class="controls"><label>Frequency error <output for="rate">5%</output><input id="rate" name="rate" type="range" min="-10" max="10" step="1" value="5" data-unit="%"></label><label>True periods elapsed <output for="cycles">10</output><input id="cycles" name="cycles" type="range" min="1" max="30" step="1" value="10" data-unit=""></label></div>
 <div class="readout" aria-live="polite"></div>
 <div class="lab-actions"><button type="reset">Reset</button></div>
 <p class="small">Analytic circular paths with unit radius. Distance is measured in the position–velocity plane.</p></form>
-<h2>What survives a transformation</h2>
-<p>Every rotation preserves the area of a patch in this plane. It also preserves the distance to the origin. Neither property specifies the angle the point ought to traverse in a second.</p>
-<p>This is why I want a trajectory metric beside every conservation plot. The constraint rules out some bad predictions. A continuum of bad predictions survives.</p><div class="links"><a href="https://github.com/adityamourya-hub/hamiltonian-flow-net">HamiltonianFlowNet</a><a href="energy.html">Energy and discretization</a></div><noscript>Enable JavaScript to use the interactive controls.</noscript></article><div class="next">Read next &nbsp;<a href="invisible.html">A carrier you can hear</a></div></main>
+<noscript><p class="small">The interactive controls need JavaScript. The example and its assumptions are described in the text.</p></noscript>
+<h2>Position and state error</h2>
+<p>With a 5% frequency error over ten true periods, the prediction is half a turn out of phase. The true position is 1 and the predicted position is −1. The velocity is zero for both.</p>
+<p>The control reports the distance between two points in the position–velocity plane. At this particular instant the full distance of 2 comes from position alone. At other times velocity can account for part of the error.</p>
+<h2>Comparing constraints</h2>
+<p>A rotation preserves area and the distance to the origin. Neither property fixes the angular speed. The linked HamiltonianFlowNet example uses random weights to demonstrate area preservation. This calculation uses analytic rotations. Evaluating trajectory accuracy requires position and velocity at matched times.</p>
+<div class="links"><a href="https://github.com/adityamourya-hub/hamiltonian-flow-net">HamiltonianFlowNet</a><a href="energy.html">Euler methods</a></div></article><div class="next">Related &nbsp;<a href="world.html">Evaluating a model of physical motion</a></div>
+</main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>
