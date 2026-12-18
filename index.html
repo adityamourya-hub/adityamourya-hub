@@ -30,7 +30,16 @@
 <li><div class="category">C++ systems</div><div><h3><a href="streaming-state.html">Testing signal processing across block sizes</a></h3><p>FlashRT produced identical results at ten block sizes. As a control, I reset its state every 128 frames. That changed 1,424 of 90,000 spike decisions.</p></div></li>
 <li><div class="category">Robotics</div><div><h3><a href="projects.html#robotics">Mobile robots: control, localisation and mapping</a></h3><p>I compared sensor fusion under simulated wheel slip, tested an obstacle-avoidance controller and ran frontier-based exploration of a warehouse. The project notes include code, figures and the limits of each simulation.</p></div></li><li><div class="category">Machine learning</div><div><h3><a href="forecast.html">Forecasting 15-minute gold returns</a></h3><p>I compared seven models with a forecast of zero across 232 test windows. Zero had the lowest root mean squared error. An autoencoder with ridge regression narrowly led on mean absolute error.</p></div></li>
 <li><div class="category">Backend software</div><div><h3><a href="booking.html">Preventing overlapping bookings in SQLite</a></h3><p>I tested a booking API with ten concurrent requests for the same practitioner. One booking succeeded and nine returned a conflict. I also checked what happened when appointments overlapped but started at different times.</p></div></li>
-</ul></section><section><div class="section-head"><h2>Engineering notes</h2><a href="writing.html">All writing <span aria-hidden="true">→</span></a></div>
+</ul></section>
+<section id="tech-stack"><div class="section-head"><h2>Tech stack</h2><a href="projects.html">See projects <span aria-hidden="true">→</span></a></div>
+<ul class="items">
+<li><strong>Languages and systems</strong><p>Python, C++, Verilog, TypeScript, Go · Linux, Git and CMake</p></li>
+<li><strong>Machine learning and vision</strong><p>PyTorch, scikit-learn, NumPy and OpenCV · <a href="parcels.html">tracking</a> and <a href="forecast.html">model evaluation</a></p></li>
+<li><strong>Robotics</strong><p>ROS 2, micro-ROS, Gazebo and Nav2 · <a href="projects.html#robotics">control, mapping and sensor fusion</a></p></li>
+<li><strong>Electronics and signals</strong><p>FPGA design with Vivado and Yosys · <a href="casp.html">event streams</a> and <a href="streaming-state.html">signal processing</a></p></li>
+<li><strong>Backend</strong><p>FastAPI and SQLite · <a href="booking.html">APIs and concurrent bookings</a></p></li>
+</ul></section>
+<section><div class="section-head"><h2>Engineering notes</h2><a href="writing.html">All writing <span aria-hidden="true">→</span></a></div>
 <ul class="items">
 <li><div class="row"><h3><a href="score.html">Matching Hermes predictions to request IDs</a></h3><small>Open source</small></div></li>
 <li><div class="row"><h3><a href="one-microsecond.html">Spike timing at a clock boundary</a></h3><small>Digital design</small></div></li>
