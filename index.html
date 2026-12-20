@@ -2,10 +2,10 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditya Mourya · Electronics and machine learning</title>
-<meta name="description" content="Aditya Mourya studies electronics at NSUT in Delhi. Selected work in sensor data, machine learning, C++ and open-source software.">
-<meta property="og:title" content="Aditya Mourya · Electronics and machine learning">
-<meta property="og:description" content="Aditya Mourya studies electronics at NSUT in Delhi. Selected work in sensor data, machine learning, C++ and open-source software.">
+<title>Aditya Mourya · Robotics, computer vision and real-time software</title>
+<meta name="description" content="I build software for robots and cameras. Selected work in sensor fusion, computer vision, real-time C++ and FPGA design at NSUT, Delhi.">
+<meta property="og:title" content="Aditya Mourya · Robotics, computer vision and real-time software">
+<meta property="og:description" content="I build software for robots and cameras. Selected work in sensor fusion, computer vision, real-time C++ and FPGA design at NSUT, Delhi.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
@@ -22,16 +22,16 @@
 <main id="content">
 <div class="intro">
 <h1>Aditya Mourya</h1>
-<p>I’m a final-year electronics engineering student at <a href="https://www.nsut.ac.in/">NSUT</a>. I write software to test how reliably machine learning systems interpret sensor data.</p>
-<p>At NSUT’s Advanced CASP Research Lab, I built an <a href="casp.html">FPGA interface for an event camera</a>. I also contribute to <a href="open-source.html">Nous Research’s Hermes project</a>.</p>
+<p>I write C++ and Python for robotics and computer vision. I’m interested in the gap between a clean simulation and a camera feed on a factory floor.</p>
+<p>I’m a final-year electronics engineering student at <a href="https://www.nsut.ac.in/">NSUT</a> in Delhi. At the Advanced CASP Research Lab, I built an <a href="casp.html">FPGA interface for an event camera</a> and tested it with simulated input. I also contribute to <a href="open-source.html">Nous Research’s Hermes project</a>.</p>
 <div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://www.linkedin.com/in/aditya-mourya-665387215/">LinkedIn</a><a href="Aditya-Mourya.pdf">CV (PDF)</a></div></div>
 <section><div class="section-head"><h2>Selected work</h2><a href="projects.html">All projects <span aria-hidden="true">→</span></a></div>
-<ul class="work"><li><div class="category">Computer vision</div><div><h3><a href="parcels.html">Parcel tracking on a conveyor belt</a></h3><p>The tracker counted all 14 parcels in a synthetic clip. On real footage, I traced ten reported crossings to eight parcels, three extra counts and one miss.</p></div></li>
-<li><div class="category">C++ systems</div><div><h3><a href="streaming-state.html">Testing signal processing across block sizes</a></h3><p>FlashRT produced identical results at ten block sizes. As a control, I reset its state every 128 frames. That changed 1,424 of 90,000 spike decisions.</p></div></li>
-<li><div class="category">Robotics</div><div><h3><a href="projects.html#robotics">Mobile robots: control, localisation and mapping</a></h3><p>I compared sensor fusion under simulated wheel slip, tested an obstacle-avoidance controller and ran frontier-based exploration of a warehouse. The project notes include code, figures and the limits of each simulation.</p></div></li><li><div class="category">Machine learning</div><div><h3><a href="forecast.html">Forecasting 15-minute gold returns</a></h3><p>I compared seven models with a forecast of zero across 232 test windows. Zero had the lowest root mean squared error. An autoencoder with ridge regression narrowly led on mean absolute error.</p></div></li>
-<li><div class="category">Backend software</div><div><h3><a href="booking.html">Preventing overlapping bookings in SQLite</a></h3><p>I tested a booking API with ten concurrent requests for the same practitioner. One booking succeeded and nine returned a conflict. I also checked what happened when appointments overlapped but started at different times.</p></div></li>
+<ul class="work"><li><div class="category">Computer vision</div><div><h3><a href="parcels.html">Counting errors in conveyor tracking</a></h3><p>Eight parcels crossed the belt. My tracker counted ten. I checked the video against the timestamps and found three extra counts and one miss. The synthetic test had passed, 14 for 14.</p></div></li>
+<li><div class="category">C++ systems</div><div><h3><a href="streaming-state.html">Block size and spike detection</a></h3><p>A spike detector should give the same answer however you split the signal. FlashRT did, across ten block sizes. When I deliberately reset its state every 128 frames, 1,424 of 90,000 spike decisions flipped.</p></div></li>
+<li><div class="category">Robotics</div><div><h3><a href="projects.html#robotics">Mobile robot navigation</a></h3><p>When a wheel slips, its encoder still counts turns. I tested how well a robot could recover its position using an IMU and LiDAR. I also simulated obstacle avoidance and warehouse mapping.</p></div></li><li><div class="category">Machine learning</div><div><h3><a href="forecast.html">Forecasting 15-minute gold returns</a></h3><p>I tested seven models across 232 windows. Predicting zero every time gave the lowest root mean squared error. An autoencoder with ridge regression narrowly led on mean absolute error.</p></div></li>
+<li><div class="category">Backend software</div><div><h3><a href="booking.html">Concurrent bookings in SQLite</a></h3><p>Ten requests hit the booking API at once for the same practitioner. One got the slot. The other nine returned a conflict. I also checked what happened when appointments overlapped but started at different times.</p></div></li>
 </ul></section>
-<section id="tech-stack"><div class="section-head"><h2>Tech stack</h2><a href="projects.html">See projects <span aria-hidden="true">→</span></a></div>
+<section id="tech-stack"><div class="section-head"><h2>Tools and methods</h2><a href="projects.html">See projects <span aria-hidden="true">→</span></a></div>
 <ul class="items">
 <li><strong>Languages and systems</strong><p>Python, C++, TypeScript, Go and Verilog · Linux, Git and CMake. <a href="streaming-state.html">Streaming signal processing</a></p></li>
 <li><strong>Machine learning and data</strong><p>PyTorch, scikit-learn, NumPy, pandas and SciPy · feature preparation, regression, time-series forecasting and model evaluation. <a href="forecast.html">Forecasting study</a></p></li>
@@ -43,13 +43,13 @@
 </ul></section>
 <section><div class="section-head"><h2>Engineering notes</h2><a href="writing.html">All writing <span aria-hidden="true">→</span></a></div>
 <ul class="items">
-<li><div class="row"><h3><a href="score.html">Matching Hermes predictions to request IDs</a></h3><small>Open source</small></div></li>
-<li><div class="row"><h3><a href="one-microsecond.html">Spike timing at a clock boundary</a></h3><small>Digital design</small></div></li>
-<li><div class="row"><h3><a href="drift.html">Position error from accelerometer bias</a></h3><small>Inertial sensing</small></div></li>
+<li><div class="row"><h3><a href="score.html">Request matching in Hermes</a></h3><small>Open source</small></div></li>
+<li><div class="row"><h3><a href="one-microsecond.html">Spike timing across clock domains</a></h3><small>Digital design</small></div></li>
+<li><div class="row"><h3><a href="drift.html">Position drift from accelerometer bias</a></h3><small>Inertial sensing</small></div></li>
 </ul></section>
 <section><h2>Elsewhere</h2>
 <p>I make music as <a href="sound.html">op8</a>. My sound design projects include a metal percussion synthesiser and a stereo delay.</p>
-<p>I’m open to collaborating on sensor data, model evaluation and systems software. <a href="mailto:aditya.mourya.ug22@nsut.ac.in">Get in touch</a> or see <a href="now.html">what I’m working on</a>.</p></section>
+<p>I’m open to internships and collaborations in robotics, computer vision, ML evaluation and systems software. <a href="mailto:aditya.mourya.ug22@nsut.ac.in">Get in touch</a> or see <a href="now.html">what I’m working on</a>.</p></section>
 </main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>
