@@ -2,9 +2,9 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Event camera interface on an Artix-7 FPGA · Aditya Mourya</title>
+<title>An FPGA interface for event cameras · Aditya Mourya</title>
 <meta name="description" content="I built the event-stream interface and control logic for a dynamic vision sensor on an Artix-7 FPGA.">
-<meta property="og:title" content="Event camera interface on an Artix-7 FPGA · Aditya Mourya">
+<meta property="og:title" content="An FPGA interface for event cameras · Aditya Mourya">
 <meta property="og:description" content="I built the event-stream interface and control logic for a dynamic vision sensor on an Artix-7 FPGA.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#fcfcfa">
@@ -20,12 +20,12 @@
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="research.html">Research</a> <span>/</span> Undergraduate research</div><h1>Event camera interface on an Artix-7 FPGA</h1><p class="lead">I built the event-stream interface and control logic for a dynamic vision sensor on an Artix-7 FPGA.</p>
+<article><div class="kicker"><a href="research.html">Research</a> <span>/</span> Undergraduate research</div><h1>An FPGA interface for event cameras</h1><p class="lead">I built the event-stream interface and control logic for a dynamic vision sensor on an Artix-7 FPGA. I ran the design on the board with simulated camera input.</p>
 <p class="small">Undergraduate Researcher · <a href="https://www.nsut.ac.in/en/department/laboratories/36">Advanced CASP Research Lab, NSUT</a> · August 2024 – 2025</p>
 <h2>Camera interface</h2>
 <p>The project had to fit the power and throughput limits of a drone. A frame camera sends a value for each pixel at regular intervals. A dynamic vision sensor (DVS) sends an event when a pixel registers a change in brightness.</p>
 <p>The project compared a sparse stream of about 10,000 events per second with about 30 million pixel samples per second for dense frames. An event carries information such as an address and polarity. Comparing the two rates alone cannot establish the bandwidth or power saved.</p>
-<h2>My work</h2>
+<h2>Implementation</h2>
 <p>I wrote the FPGA interface and control logic in Verilog using Vivado. I used a logic analyser to inspect the camera bus and debug timing and signal-integrity faults. I also worked on synchroniser logic for signals crossing between clock domains.</p>
 <h2>Related simulation</h2>
 <p>In a separate project, I tested a <a href="decoder.html">spiking neuron pipeline</a> against a Python reference. Those results cover the simulated design. They do not establish timing or power consumption for the lab system.</p>
