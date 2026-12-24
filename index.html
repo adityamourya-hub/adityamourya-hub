@@ -32,7 +32,7 @@
 <li><div class="category">Computer vision and sensor fusion</div><div><p>I build object trackers with Kalman filters and optical flow, and combine wheel odometry, IMU and LiDAR with an EKF. I check results against real footage where I have it, which is how I found <a href="parcels.html">why my parcel tracker miscounted</a>.</p></div></li>
 <li><div class="category">ML evaluation and edge inference</div><div><p>I test models on data they haven’t seen and against a simple baseline, as in my <a href="forecast.html">walk-forward forecasting study</a>. I also wrote a PyTorch ExecuTorch patch for <a href="four-bits.html">INT4 weights</a> on Arm Cortex-M.</p></div></li>
 <li><div class="category">Debugging and regression testing</div><div><p>I start with the smallest input that reproduces a bug, fix it, and keep that input as a regression test. FreeBSD Kyua, GraphiQL, GNU Radio World, LocalAI and Hermes Agent Self-Evolution have <a href="open-source.html">merged my changes</a>.</p></div></li></ul>
-<p class="hire">I’m open to internships and collaborations in embedded systems, FPGA design, robotics, computer vision, ML evaluation and systems software. <a href="mailto:aditya.mourya.ug22@nsut.ac.in">Get in touch</a></p></section>
+<p class="hire">I’m open to internships and collaborations in embedded systems, FPGA design, robotics, computer vision, ML evaluation and systems software. <a href="mailto:aditya.mourya.ug22@nsut.ac.in">Get in touch</a> or see <a href="now.html">what I’m working on now</a>.</p></section>
 <section><div class="section-head"><h2>Selected work</h2><a href="projects.html">All projects <span aria-hidden="true">→</span></a></div>
 <ul class="work"><li><div class="category">RTL design</div><div><h3><a href="https://github.com/adityamourya-hub/rv32i-pipelined-processor">RV32I RISC-V processor with a five-stage pipeline</a></h3><p>A small in-order processor with forwarding and hazard detection. I checked it against a Python instruction-set simulator using directed and constrained-random tests. All 89 simulation runs passed, and the tests caught all ten injected faults. It hasn’t run on a board yet.</p><p class="stack">SystemVerilog · Verilator · Yosys · Python</p></div></li>
 <li><div class="category">FPGA accelerator</div><div><h3><a href="https://github.com/adityamourya-hub/fpga_dvs_event_processing">Spiking neural network for event-camera motion</a></h3><p>An FPGA design that tells six motion patterns apart. A quantised spiking neural network scores the events and a RISC-V core picks the answer. Accuracy is 97.6% of time steps on synthetic data, leaving out the first 200 ms of each motion. Board and live camera tests are still to come.</p><p class="stack">Verilog · iCE40 · RISC-V firmware in C · Python</p></div></li>
@@ -56,9 +56,6 @@
 <li><div class="row"><h3><a href="one-microsecond.html">Spike timing across clock domains</a></h3><small>Digital design</small></div></li>
 <li><div class="row"><h3><a href="drift.html">Position drift from accelerometer bias</a></h3><small>Inertial sensing</small></div></li>
 </ul></section>
-<section><h2>Elsewhere</h2>
-<p>I make music as <a href="sound.html">op8</a>. My sound design projects include a metal percussion synthesiser and a stereo delay.</p>
-<p>See <a href="now.html">what I’m working on now</a>.</p></section>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>
