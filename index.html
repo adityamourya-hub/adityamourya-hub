@@ -2,14 +2,14 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditya Mourya · Robotics, computer vision and real-time software</title>
-<meta name="description" content="Aditya Mourya, Electronics and Communication Engineering student at NSUT, Delhi. Projects, research and open-source contributions.">
-<meta property="og:title" content="Aditya Mourya · Robotics, computer vision and real-time software">
-<meta property="og:description" content="Aditya Mourya, Electronics and Communication Engineering student at NSUT, Delhi. Projects, research and open-source contributions.">
+<title>Aditya Mourya · RTL design, embedded systems and robotics</title>
+<meta name="description" content="Aditya Mourya, Electronics and Communication Engineering student at NSUT, Delhi. RTL design and verification, embedded and robotics software, computer vision and open source.">
+<meta property="og:title" content="Aditya Mourya · RTL design, embedded systems and robotics">
+<meta property="og:description" content="Aditya Mourya, Electronics and Communication Engineering student at NSUT, Delhi. RTL design and verification, embedded and robotics software, computer vision and open source.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body class="home">
@@ -22,23 +22,33 @@
 <main id="content">
 <div class="intro">
 <h1>Aditya Mourya</h1>
+<p class="role">RTL design and verification · Embedded systems · Robotics</p>
 <p>I’m a final-year Electronics and Communication Engineering student at <a href="https://www.nsut.ac.in/">NSUT</a>, Delhi.</p>
+<p>I design and verify digital hardware, mostly for event cameras, neural networks and RISC-V. I also write software for robots and sensors, and fix bugs in open-source projects. At NSUT’s Advanced CASP Research Lab, I built an <a href="casp.html">event-camera interface on an Artix-7 FPGA</a>.</p>
 <div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://www.linkedin.com/in/aditya-mourya-665387215/">LinkedIn</a><a href="Aditya-Mourya.pdf">CV (PDF)</a></div></div>
+<section id="work-with-me"><div class="section-head"><h2>What I can do for your team</h2></div>
+<ul class="work"><li><div class="category">RTL design and verification</div><div><p>I write Verilog and SystemVerilog RTL and self-checking testbenches, and compare designs with a golden reference model. In my <a href="https://github.com/adityamourya-hub/rv32i-pipelined-processor">RISC-V processor</a> and <a href="https://github.com/adityamourya-hub/apb-uart-ip">UART IP core</a>, fault injection put in 18 bugs and the tests caught all 18.</p></div></li>
+<li><div class="category">Embedded and robotics software</div><div><p>I write ROS 2 nodes and ESP32 firmware with micro-ROS, and work on localisation, obstacle avoidance and mapping. I test in simulation first. <a href="projects.html#robotics">Robotics projects</a></p></div></li>
+<li><div class="category">Computer vision and sensor fusion</div><div><p>I build object trackers with Kalman filters and optical flow, and combine wheel odometry, IMU and LiDAR with an EKF. I check results against real footage where I have it, which is how I found <a href="parcels.html">why my parcel tracker miscounted</a>.</p></div></li>
+<li><div class="category">ML evaluation and edge inference</div><div><p>I test models on data they haven’t seen and against a simple baseline, as in my <a href="forecast.html">walk-forward forecasting study</a>. I also wrote a PyTorch ExecuTorch patch for <a href="four-bits.html">INT4 weights</a> on Arm Cortex-M.</p></div></li>
+<li><div class="category">Debugging and regression testing</div><div><p>Give me a bug in code I’ve never seen and I’ll reproduce it, fix it and add a regression test. FreeBSD Kyua, GraphiQL, GNU Radio World and Hermes Agent Self-Evolution have <a href="open-source.html">merged my changes</a>.</p></div></li></ul>
+<p class="hire">I’m open to internships and collaborations in embedded systems, FPGA design, robotics, computer vision, ML evaluation and systems software. <a href="mailto:aditya.mourya.ug22@nsut.ac.in">Get in touch</a></p></section>
 <section><div class="section-head"><h2>Selected work</h2><a href="projects.html">All projects <span aria-hidden="true">→</span></a></div>
-<ul class="work"><li><div class="category">Computer vision</div><div><h3><a href="parcels.html">Counting errors in conveyor tracking</a></h3><p>Eight parcels crossed the belt. My tracker counted ten. I checked the video against the timestamps and found three extra counts and one miss. The synthetic test had passed, 14 for 14.</p></div></li>
-<li><div class="category">C++ systems</div><div><h3><a href="streaming-state.html">Block size and spike detection</a></h3><p>A spike detector should give the same answer however you split the signal. FlashRT did, across ten block sizes. When I deliberately reset its state every 128 frames, 1,424 of 90,000 spike decisions flipped.</p></div></li>
-<li><div class="category">Robotics</div><div><h3><a href="projects.html#robotics">Mobile robot navigation</a></h3><p>When a wheel slips, its encoder still counts turns. I tested how well a robot could recover its position using an IMU and LiDAR. I also simulated obstacle avoidance and warehouse mapping.</p></div></li><li><div class="category">Machine learning</div><div><h3><a href="forecast.html">Forecasting 15-minute gold returns</a></h3><p>I tested seven models across 232 windows. Predicting zero every time gave the lowest root mean squared error. An autoencoder with ridge regression narrowly led on mean absolute error.</p></div></li>
-<li><div class="category">Backend software</div><div><h3><a href="booking.html">Concurrent bookings in SQLite</a></h3><p>Ten requests hit the booking API at once for the same practitioner. One got the slot. The other nine returned a conflict. I also checked what happened when appointments overlapped but started at different times.</p></div></li>
+<ul class="work"><li><div class="category">RTL design</div><div><h3><a href="https://github.com/adityamourya-hub/rv32i-pipelined-processor">RV32I RISC-V processor with a five-stage pipeline</a></h3><p>A small in-order processor with forwarding and hazard detection. I checked it against a Python instruction-set simulator using directed and constrained-random tests. All 89 simulation runs passed, and the tests caught all ten injected faults. It hasn’t run on a board yet.</p><p class="stack">SystemVerilog · Verilator · Yosys · Python</p></div></li>
+<li><div class="category">FPGA accelerator</div><div><h3><a href="https://github.com/adityamourya-hub/fpga_dvs_event_processing">Spiking neural network for event-camera motion</a></h3><p>An FPGA design that tells six motion patterns apart. A quantised spiking neural network scores the events and a RISC-V core picks the answer. Accuracy is 97.6% of time steps on synthetic data, leaving out the first 200 ms of each motion. Board and live camera tests are still to come.</p><p class="stack">Verilog · iCE40 · RISC-V firmware in C · Python</p></div></li>
+<li><div class="category">Computer vision</div><div><h3><a href="parcels.html">Multi-object tracking on a conveyor belt</a></h3><p>A tracker that counts parcels from video. On real footage it counted ten when eight had crossed. I checked the video against the timestamps and found three extra counts and one miss. The synthetic test had passed, 14 for 14.</p><p class="stack">OpenCV · Kalman filter · Optical flow · Python</p></div></li>
+<li><div class="category">Robotics</div><div><h3><a href="projects.html#robotics">Sensor fusion and autonomous navigation</a></h3><p>Software that helps robots find their position, avoid obstacles and map a warehouse. In a wheel-slip simulation, fusing the IMU with wheel odometry cut position RMSE from 0.761 m to 0.138 m.</p><p class="stack">ROS 2 · EKF · micro-ROS · Nav2 · SLAM Toolbox</p></div></li>
+<li><div class="category">Signal processing</div><div><h3><a href="streaming-state.html">FlashRT, a streaming signal runtime in C++20</a></h3><p>FlashRT filters a signal in small blocks as it arrives. The result should be the same however the signal is split, and it was, across ten block sizes. When I reset the filter state every 128 frames, 1,424 of 90,000 spike decisions changed.</p><p class="stack">C++20 · CMake · CTest</p></div></li>
 </ul></section>
-<section id="tech-stack"><div class="section-head"><h2>Tools and methods</h2><a href="projects.html">See projects <span aria-hidden="true">→</span></a></div>
+<section id="tech-stack"><div class="section-head"><h2>Technical skills</h2><a href="projects.html">See projects <span aria-hidden="true">→</span></a></div>
 <ul class="items">
-<li><strong>Languages and systems</strong><p>Python, C++, TypeScript, Go and Verilog · Linux, Git and CMake. <a href="streaming-state.html">Streaming signal processing</a></p></li>
-<li><strong>Machine learning and data</strong><p>PyTorch, scikit-learn, NumPy, pandas and SciPy · feature preparation, regression, time-series forecasting and model evaluation. <a href="forecast.html">Forecasting study</a></p></li>
-<li><strong>Computer vision</strong><p>OpenCV · object detection, Kalman-filter tracking and optical flow. <a href="parcels.html">Conveyor tracker</a></p></li>
-<li><strong>Quantitative research</strong><p>Walk-forward evaluation, out-of-sample benchmarks, transaction-cost modelling and C++ price-time matching. <a href="https://github.com/adityamourya-hub/mcnelis-neural-net">Gold forecasting and matching engine</a></p></li>
-<li><strong>Backend and APIs</strong><p>FastAPI, SQLite, SQLAlchemy and Pydantic · HTTP APIs, data validation and concurrent booking tests. <a href="booking.html">Booking API</a></p></li>
-<li><strong>Testing and tooling</strong><p>pytest, CTest, GitHub Actions and Docker · regression tests, reproducible builds and offline evaluation. <a href="open-source.html">Open-source work</a></p></li>
-<li><strong>Robotics and embedded</strong><p>ROS 2, micro-ROS, Gazebo, Nav2 and Vivado · simulation, sensor fusion and FPGA interfaces. <a href="projects.html#robotics">Robotics projects</a></p></li>
+<li><strong>RTL design and verification</strong><p>Verilog, SystemVerilog · Verilator, Icarus Verilog, Yosys, Vivado · self-checking testbenches, constrained-random tests, functional coverage, fault injection, clock-domain crossing</p></li>
+<li><strong>Embedded and robotics</strong><p>ESP32, micro-ROS, ROS 2, Gazebo, Nav2, SLAM Toolbox · sensor fusion, EKF localisation, frontier exploration</p></li>
+<li><strong>Programming</strong><p>Python, C++, C, TypeScript, Go, SQL · Linux, Git, CMake</p></li>
+<li><strong>Computer vision</strong><p>OpenCV · object detection, multi-object tracking, Kalman filters, optical flow</p></li>
+<li><strong>Machine learning and data</strong><p>PyTorch, scikit-learn, NumPy, pandas, SciPy · time-series forecasting, walk-forward evaluation, INT4 weight packing</p></li>
+<li><strong>Backend and APIs</strong><p>FastAPI, SQLite, SQLAlchemy, Pydantic · HTTP APIs, transactions, concurrency tests</p></li>
+<li><strong>Testing and tooling</strong><p>pytest, CTest, GitHub Actions, Docker · regression tests, reproducible builds</p></li>
 </ul></section>
 <section><div class="section-head"><h2>Engineering notes</h2><a href="writing.html">All writing <span aria-hidden="true">→</span></a></div>
 <ul class="items">
@@ -48,7 +58,7 @@
 </ul></section>
 <section><h2>Elsewhere</h2>
 <p>I make music as <a href="sound.html">op8</a>. My sound design projects include a metal percussion synthesiser and a stereo delay.</p>
-<p>I’m open to internships and collaborations in robotics, computer vision, ML evaluation and systems software. <a href="mailto:aditya.mourya.ug22@nsut.ac.in">Get in touch</a> or see <a href="now.html">what I’m working on</a>.</p></section>
+<p>See <a href="now.html">what I’m working on now</a>.</p></section>
 </main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

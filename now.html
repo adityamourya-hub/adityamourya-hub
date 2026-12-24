@@ -3,13 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Now · Aditya Mourya</title>
-<meta name="description" content="Current work on parcel tracking, digital design and open-source software. December 2026.">
+<meta name="description" content="Current work on an FPGA accelerator, a measurement board and parcel tracking. December 2026.">
 <meta property="og:title" content="Now · Aditya Mourya">
-<meta property="og:description" content="Current work on parcel tracking, digital design and open-source software. December 2026.">
+<meta property="og:description" content="Current work on an FPGA accelerator, a measurement board and parcel tracking. December 2026.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
@@ -21,13 +21,17 @@
 </div></header>
 <main id="content">
 <h1>Now</h1>
-<p class="small">New Delhi · Updated 18 December 2026</p>
+<p class="small">New Delhi · Updated 24 December 2026</p>
+<h2>Attention on a small FPGA</h2>
+<p>I’m building an 8 × 8 systolic array that computes transformer attention, aimed at the Basys 3 board. In simulation, every output word matches the reference model. I still need to build it in Vivado and run it on hardware.</p>
+<h2>A measurement board for it</h2>
+<p>I’ve designed an add-on board that gives the FPGA a faster USB link and measures the energy used per inference. The layout is finished, but no board has been ordered or tested.</p>
 <h2>Conveyor tracking</h2>
 <p>In <a href="parcels.html">one recording</a>, a duplicate count and a missed parcel cancel out. Two more false counts remain. I want to match each crossing to a physical parcel and track misses and duplicates separately. The first step is to label the crossing times by hand.</p>
 <h2>FPGA simulation</h2>
 <p>In the Python model, a burst starting at 963 µs produces a spike. At 964 µs it doesn’t. I plan to <a href="one-microsecond.html">replay both inputs</a> in the Verilog testbench and compare the output addresses and clock cycles.</p>
 <h2>Availability</h2>
-<p>I’m looking for internships and early-career roles in machine learning and software engineering. I’m also open to <a href="open-source.html">open-source collaboration</a>.</p>
+<p>I’m looking for internships and early-career roles in embedded systems, machine learning and software engineering. I’m also open to <a href="open-source.html">open-source collaboration</a>.</p>
 <div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="cv.html">CV</a><a href="reading.html">Reading notes</a><a href="sound.html">Sound</a></div>
 </main>
 <footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="sound.html">Sound</a><a class="end" href="#content">Back to top ↑</a></footer>
