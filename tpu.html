@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A machine that only multiplies · Aditya Mourya</title>
+<meta name="description" content="The story of designing a small AI accelerator for a student FPGA board: what it does, what went wrong, and what’s left to prove.">
+<meta property="og:title" content="A machine that only multiplies · Aditya Mourya">
+<meta property="og:description" content="The story of designing a small AI accelerator for a student FPGA board: what it does, what went wrong, and what’s left to prove.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/tpu.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social-tpu.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/tpu.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css?v=7">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
+<script defer src="main.js?v=4"></script>
+<script defer src="tpu.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Work</a><a href="open-source.html">Open source</a><a href="research.html" aria-current="location">Research</a><a href="experiments.html">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
+<div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
+</div></header>
+<main id="content">
+<article><div class="kicker"><a href="research.html">Research</a> <span>/</span> In progress</div><h1>A machine that only multiplies</h1>
+<p class="lead">If models are going to live with us, somebody has to find out how little they can live on. I’m trying it on a board made for students.</p>
+<figure class="die"><img src="img/tpu-die.webp" width="1410" height="892" alt="The chip design laid out inside the FPGA. Columns of blue multipliers and orange memory blocks, joined by a dense web of green wires."><figcaption>Part of the design, placed and wired by the open-source tool nextpnr. Blue blocks multiply, orange blocks are memory, purple works out percentages and red talks to the computer. This is version 0.1. The maker’s own tools will arrange it differently.</figcaption></figure>
+<p>Everything on this page comes from simulation or from calculation. The design hasn’t run on a real board yet.</p>
+<h2>One operation</h2>
+<p>When a language model reads a sentence, it has to work out which words matter to which. In “the cup fell because it was wet”, what does “it” mean? The step that decides is called attention. It compares every word with every other word, and it does that by multiplying grids of numbers.</p>
+<p>My version looks at 16 words at a time, with 64 numbers describing each one. That small case already needs 294,912 multiplications.</p>
+<p>The board is a Digilent Basys 3. Its chip is an FPGA, which is a chip you can rewire. It has 90 multipliers and 225 KB of fast memory. Google calls its own AI chips TPUs, so I’ve been calling this one a TPU too.</p>
+<h2>Sixty-four workers</h2>
+<p>I used 64 of the multipliers and arranged them in an 8 × 8 grid. Picture a room of people passing notes. Each person multiplies the two numbers they’re handed, adds the result to a running total, and passes the numbers on, one to the right and one down. Only the people along the top and left edges ever fetch anything from memory. Foucault would have known the place: everyone in a cell, every gesture on a timetable.</p>
+<p>The work moves through the grid as a diagonal wave. You can step through it here.</p>
+<div id="replay" class="panel" hidden><div class="pes" aria-hidden="true"></div>
+<div class="lab-actions"><button class="play" type="button">Play</button><label class="grow"><span class="sr">Clock tick</span><input type="range" min="0" max="81" value="9" step="1"></label></div>
+<div class="readout" aria-live="off"></div>
+<p class="small">These are the real running totals, recorded from the simulated chip. Outlined cells are multiplying and filled cells have finished.</p></div>
+<noscript><p class="small">The replay needs JavaScript.</p></noscript>
+<h2>The list</h2>
+<p>One round of attention takes seven steps. I could have wired those steps permanently into the chip. I wrote them as a short list that the chip reads, so a different list gives you a different model.</p>
+<pre><code>Q = matmul X W0
+K = matmul X W1
+V = matmul X W2
+S = matmul Q K'
+P = softmax S
+H = matmul P V
+Y = matmul H W3</code></pre>
+<p>That was worth it. The chip can now load a new list over the cable, and a longer one with 13 steps runs a whole small network with no help from the computer.</p>
+<h2>Mostly waiting</h2>
+<p>The first version worked, and it was slow. One round took 12,120 ticks of the clock, but the grid was only multiplying for 4,608 of them. The rest of the time it waited, either for one slow division unit that turns scores into percentages, or in the gaps between one block of work and the next.</p>
+<p>I split the division into stages, like a production line, so a new one can start on every tick. I also let each block start as soon as the last one ends. A round now takes 5,505 ticks and gives exactly the same answers.</p>
+<figure class="fig"><div class="bars" role="img" aria-label="First version: 12,120 clock ticks, of which the grid was working for 4,608, the percentages took 4,774 and gaps took 2,738. Now: 5,505 ticks, of which 4,608, 697 and 200."><div><b>First version</b><span class="meter"><i class="a" style="width:38.02%"></i><i class="b" style="width:39.39%"></i><i class="c" style="width:22.59%"></i></span><span>12,120</span></div><div><b>Now</b><span class="meter"><i class="a" style="width:38.02%"></i><i class="b" style="width:5.75%"></i><i class="c" style="width:1.65%"></i></span><span>5,505</span></div></div><figcaption>Clock ticks for one round. <b class="k a">Multiplying</b> <b class="k b">Percentages</b> <b class="k c">Gaps and waiting</b></figcaption></figure>
+<h2>The cable</h2>
+<p>At 100 million ticks a second, a round takes 0.055 milliseconds. Sending the question down the board’s serial cable and getting the answer back takes about 10.3. The cable needs 187 times longer than the maths, so a bigger, faster grid would make almost no difference.</p>
+<p>So I designed a small add-on board with a faster USB connection. In simulation the whole trip drops to 0.124 milliseconds. The layout is finished, but I haven’t had one made.</p>
+<figure class="fig"><div class="bars" role="img" aria-label="Whole request over the serial cable: 10.35 milliseconds. Over the USB add-on, in simulation: 0.124. The calculation alone: 0.055."><div><b>Serial cable</b><span class="meter"><i class="b" style="width:100.00%"></i></span><span>10.35 ms</span></div><div><b>USB add-on</b><span class="meter"><i class="b" style="width:1.20%"></i></span><span>0.124 ms</span></div><div><b>The maths itself</b><span class="meter"><i class="a" style="width:0.53%"></i></span><span>0.055 ms</span></div></div><figcaption>Time for one complete request. The USB figure leaves out the computer’s own delay, which I haven’t measured.</figcaption></figure>
+<h2>Thirty-one injuries</h2>
+<p>I check every number the simulated chip produces against a plain Python version of the same maths. Across 114 test jobs that’s 758,784 numbers, and all of them match.</p>
+<p>A test that has never failed is only a witness with a good reputation. So I damaged the design on purpose, 31 times, with a different bug each time. The tests caught all 31. For three of the trickier parts I also used a tool that checks every possible input, and I made sure it complained when I gave it a broken copy.</p>
+<h2>A worn bearing</h2>
+<p>Motors wear out at the bearings, and a worn bearing shakes differently. Using <a href="https://engineering.case.edu/bearingdatacenter">public recordings from Case Western Reserve University</a>, I trained a small model to hear the difference.</p>
+<p>When the motor was under a load it hadn’t heard before, the model was right 99.8% of the time. On a bearing it had never heard, that fell to 70%. A factory would care about the second number. The chip’s simpler arithmetic wasn’t to blame, because full-precision maths scored the same.</p>
+<p>A simpler model that fits entirely on the chip gets 58% on new bearings. It shows that the chip can run a whole network, but I wouldn’t trust it with a motor.</p>
+<h2>The case against the chip</h2>
+<p>For one sensor, you don’t need it. I estimate that an ordinary microcontroller needs about 6 milliseconds for a round, and one vibration sensor gives it 91. The chip starts to make sense at around 15 sensors, or when something has to react within a millisecond.</p>
+<h2>What it could be for</h2>
+<p>A gearbox with twenty vibration sensors and no spare time. A power converter that has to notice a fault inside its own control loop. A classroom, where students can watch attention happen one tick at a time. The classroom could use it today, because the simulation is enough. The other two need the real board first.</p>
+<h2>What’s left</h2>
+<p>I still have to build the design with the chip maker’s own software, run it on a real board and measure the power it draws. The open-source tools estimate that it can run at 108 to 122 million ticks a second. It needs 100, but their timing data for this chip is incomplete, so I’m not counting on it yet.</p>
+<div class="links"><a href="data/tpu-tile.json">Recorded grid data</a><a href="research.html">Research</a><a href="now.html">What I’m doing now</a></div></article><div class="next">Related &nbsp;<a href="small-model.html">What a model forgets at four bits</a></div>
+</main>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
+</body></html>

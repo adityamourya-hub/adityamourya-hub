@@ -7,20 +7,26 @@
 <meta property="og:title" content="Weight storage in a 16 MiB memory budget · Aditya Mourya">
 <meta property="og:description" content="I use a 16 MiB budget to calculate the upper bound on the number of densely packed weights at a given precision.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/sixteen.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/sixteen.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Memory calculation</div><h1>Weight storage in a 16 MiB memory budget</h1><p class="lead">I use a 16 MiB budget to calculate the upper bound on the number of densely packed weights at a given precision.</p>
+<article><div class="kicker"><a href="experiments.html">Lab</a> <span>/</span> Memory calculation</div><h1>Weight storage in a 16 MiB memory budget</h1><p class="lead">I use a 16 MiB budget to calculate the upper bound on the number of densely packed weights at a given precision.</p>
 <p>There are 16 × 1,048,576 bytes in 16 MiB. At one bit per weight, with no space reserved for anything else, the ceiling is 134,217,728 weights. The default below sets aside 2 MiB, which leaves room for 117,440,512 one-bit weights.</p>
 <form id="lab" class="lab" data-test="memory" hidden>
 <div class="controls"><label>Bits per weight<select name="bits"><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option><option value="16">16</option></select></label><label>Reserved memory <output for="reserved">2 MiB</output><input id="reserved" name="reserved" type="range" min="0" max="15" step="1" value="2" data-unit=" MiB"></label></div>
@@ -33,5 +39,5 @@
 <p>I would record the size of the model file, the memory in use immediately after loading and the peak during a fixed input on the same build. The calculator gives a storage bound only. It cannot establish peak memory, language quality or latency for a running model.</p>
 <div class="links"><a href="four-bits.html">Signed packing example</a><a href="open-source.html">ExecuTorch patch</a></div></article><div class="next">Related &nbsp;<a href="four-bits.html">Packing signed 4-bit weights</a></div>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

@@ -7,20 +7,26 @@
 <meta property="og:title" content="Sonifying event camera data · Aditya Mourya">
 <meta property="og:description" content="I used ten synthetic brightness changes to compare the timing of the input with the spikes emitted by a simple neuron model.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/ten-events.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/ten-events.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Sensors and electronics</div><h1>Sonifying event camera data</h1><p class="lead">I used ten synthetic brightness changes to compare the timing of the input with the spikes emitted by a simple neuron model.</p>
+<article><div class="kicker"><a href="experiments.html">Lab</a> <span>/</span> Sensors and electronics</div><h1>Sonifying event camera data</h1><p class="lead">I used ten synthetic brightness changes to compare the timing of the input with the spikes emitted by a simple neuron model.</p>
 <p>Four positive events arrive at the first patch. Six events arrive at the second, one of them negative. I assigned each patch a pitch and stretched time by a factor of 3,000 so the events are audible.</p>
 <form id="lab" class="lab" data-test="listen" hidden>
 <div class="controls"><label>Firing threshold <output for="threshold">1024</output><input id="threshold" name="threshold" type="range" min="384" max="1280" step="128" value="1024" data-unit=""></label><label>Listen to<select name="hear"><option value="spikes" selected>Output spikes</option><option value="input">All ten inputs</option></select></label></div>
@@ -33,5 +39,5 @@
 <p>Each patch receives all its own events within one tick, so this version can accumulate charge without decay. The <a href="one-microsecond.html">clock boundary example</a> shows when that assumption fails.</p>
 <div class="links"><a href="data/two_patches.csv">Input CSV</a><a href="https://github.com/adityamourya-hub/neuromorphic-lif-pipeline">Neuron simulation</a></div></article><div class="next">Related &nbsp;<a href="invisible.html">Amplitude modulation of a 220 Hz tone</a></div>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

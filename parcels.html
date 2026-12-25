@@ -7,20 +7,26 @@
 <meta property="og:title" content="Parcel tracking on a conveyor belt · Aditya Mourya">
 <meta property="og:description" content="I counted eight parcels in a recording of a sorting belt. My OpenCV tracker reported ten crossings. I compared each timestamp with the footage to find the difference.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/parcels.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/parcels.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html" aria-current="location">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html" aria-current="location">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="projects.html">Projects</a> <span>/</span> Computer vision</div><h1>Parcel tracking on a conveyor belt</h1><p class="lead">I counted eight parcels in a recording of a sorting belt. My OpenCV tracker reported ten crossings. I compared each timestamp with the footage to find the difference.</p>
+<article><div class="kicker"><a href="projects.html">Work</a> <span>/</span> Computer vision</div><h1>Parcel tracking on a conveyor belt</h1><p class="lead">I counted eight parcels in a recording of a sorting belt. My OpenCV tracker reported ten crossings. I compared each timestamp with the footage to find the difference.</p>
 <h2>Tracking method</h2>
 <p>I used a classical OpenCV detector without YOLO weights on three clips. A Kalman filter estimated the position of each parcel between frames. The counter followed a track from the approach zone across a line and counted each track ID once.</p>
 <p>The tracker counted all 14 parcels in the synthetic clip. On the real belt, black plastic was hard to distinguish from the background. I reviewed the footage at two frames per second.</p>
@@ -41,5 +47,5 @@
 <p>The camera geometry is estimated from the clip. Measuring speed in metres per second would require a physical reference on the belt.</p>
 <div class="links"><a href="https://github.com/adityamourya-hub/tracker-gaurdex.ai/blob/9590dd4e4da45c24008e8e8a6b8a5251ae624f73/task1-conveyor-tracker/docs/REAL_FOOTAGE.md">Clip and timestamps</a><a href="https://github.com/adityamourya-hub/tracker-gaurdex.ai/blob/9590dd4e4da45c24008e8e8a6b8a5251ae624f73/task1-conveyor-tracker/src/conveyor_vision/counter.py">Counter code</a><a href="https://github.com/adityamourya-hub/tracker-gaurdex.ai">Repository</a></div></article><div class="next">Related &nbsp;<a href="wheel-slip.html">Robot localisation during wheel slip</a></div>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

@@ -7,35 +7,57 @@
 <meta property="og:title" content="Curriculum vitae · Aditya Mourya">
 <meta property="og:description" content="Aditya Mourya’s one-page CV, undergraduate research at NSUT and selected engineering projects.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/cv.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/cv.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html" aria-current="page">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Lab</a><a href="writing.html">Notes</a><a href="cv.html" aria-current="page">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
 <h1>Curriculum vitae</h1>
-<p class="lead">I study electronics and communication engineering at NSUT in New Delhi. I work on RTL design and verification, embedded and robotics software, and machine learning evaluation.</p>
+<p class="lead">I study electronics and communication engineering at NSUT in New Delhi. I work on small models and the software and hardware that run them.</p>
 <div class="links"><a href="Aditya-Mourya.pdf" download>Download CV (PDF, one page)</a><a href="Aditya-Mourya.pdf">View PDF</a><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a></div>
 <h2>Research experience</h2>
 <ul class="items">
 <li><div class="row"><h3><a href="casp.html">Event camera interface on an Artix-7 FPGA</a></h3><small>Aug 2024 – 2025</small></div><p>Undergraduate Researcher, Advanced CASP Research Lab, NSUT. I wrote the interface and control logic in Verilog and debugged timing and bus faults with a logic analyser.</p></li>
 </ul>
-<h2>Selected work</h2>
+<h2>Current research</h2>
 <ul class="items">
-<li><div class="row"><h3><a href="https://github.com/adityamourya-hub/rv32i-pipelined-processor">RV32I RISC-V processor with a five-stage pipeline</a></h3><small>SystemVerilog and Verilator</small></div></li>
-<li><div class="row"><h3><a href="parcels.html">Parcel tracking on a conveyor belt</a></h3><small>Python and OpenCV</small></div></li>
-<li><div class="row"><h3><a href="forecast.html">Forecasting 15-minute gold returns</a></h3><small>scikit-learn and NumPy</small></div></li>
-<li><div class="row"><h3><a href="streaming-state.html">Testing signal processing across block sizes</a></h3><small>C++20</small></div></li>
-<li><div class="row"><h3><a href="booking.html">Preventing overlapping bookings in SQLite</a></h3><small>FastAPI and SQLite</small></div></li>
-<li><div class="row"><h3><a href="open-source.html">Open source</a></h3><small>Evaluation, inference and verification</small></div></li>
+<li><div class="row"><h3><a href="tpu.html">AI accelerator for a small FPGA</a></h3><small>In progress</small></div><p>An 8 × 8 systolic array in SystemVerilog that runs transformer attention, with a compiler, a Python driver and tests. Verified in simulation.</p></li>
 </ul>
+<h2>Open source</h2>
+<ul class="items">
+<li><div class="row"><h3><a href="https://github.com/freebsd/kyua/pull/434">Test results parser in FreeBSD Kyua</a></h3><small>Merged · C++</small></div></li>
+<li><div class="row"><h3><a href="https://github.com/mudler/LocalAI/commit/9c866d4543df0ee812412326f0524dafb3377a59">Mixed text and JSON input in LocalAI</a></h3><small>Merged · Go</small></div></li>
+<li><div class="row"><h3><a href="score.html">Prediction scoring in Hermes Agent Self-Evolution</a></h3><small>Merged · Python</small></div></li>
+<li><div class="row"><h3><a href="https://github.com/pytorch/executorch/pull/26776">INT4 linear layers in PyTorch ExecuTorch</a></h3><small>In review · C++ and Python</small></div></li>
+<li><div class="row"><h3><a href="https://github.com/luminal-ai/luminal/pull/744">Empty tensors in the Luminal compiler</a></h3><small>In review · Rust</small></div></li>
+</ul>
+<h2>Selected projects</h2>
+<ul class="items">
+<li><div class="row"><h3><a href="https://github.com/adityamourya-hub/pocketbench">PocketBench, language model benchmarks for Android</a></h3><small>Kotlin and Python</small></div></li>
+<li><div class="row"><h3><a href="small-model.html">A language model that runs in the browser</a></h3><small>PyTorch, ExecuTorch and JavaScript</small></div></li>
+<li><div class="row"><h3><a href="streaming-state.html">FlashRT, a streaming signal runtime</a></h3><small>C++20</small></div></li>
+<li><div class="row"><h3><a href="booking.html">Booking API and voice agent</a></h3><small>FastAPI and SQLite</small></div></li>
+<li><div class="row"><h3><a href="forecast.html">Forecasting 15-minute gold returns</a></h3><small>scikit-learn and NumPy</small></div></li>
+<li><div class="row"><h3><a href="parcels.html">Parcel tracking on a conveyor belt</a></h3><small>Python and OpenCV</small></div></li>
+<li><div class="row"><h3><a href="https://github.com/adityamourya-hub/rv32i-pipelined-processor">RISC-V processor with a five-stage pipeline</a></h3><small>SystemVerilog and Verilator</small></div></li>
+</ul>
+<h2>Tools</h2>
+<p>Python, C++, C, Go, Rust, TypeScript, SQL. PyTorch, ExecuTorch, llama.cpp, Metal, CMSIS-NN. Linux, CMake, Docker, GitHub Actions, FastAPI, SQLite, pytest. SystemVerilog, Verilog, Verilator, Yosys, nextpnr, Vivado. ROS 2, micro-ROS, ESP32, OpenCV.</p>
+<div class="links"><a href="open-source.html">All open source</a><a href="projects.html">All work</a></div>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

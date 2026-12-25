@@ -7,20 +7,26 @@
 <meta property="og:title" content="Testing signal processing across block sizes · Aditya Mourya">
 <meta property="og:description" content="I checked whether splitting a signal into blocks changed any of the filtered values, power estimates or spike decisions in FlashRT.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/streaming-state.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/streaming-state.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html" aria-current="location">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html" aria-current="location">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="projects.html">Projects</a> <span>/</span> FlashRT · C++20</div><h1>Testing signal processing across block sizes</h1><p class="lead">I checked whether splitting a signal into blocks changed any of the filtered values, power estimates or spike decisions in FlashRT.</p>
+<article><div class="kicker"><a href="projects.html">Work</a> <span>/</span> FlashRT · C++20</div><h1>Testing signal processing across block sizes</h1><p class="lead">I checked whether splitting a signal into blocks changed any of the filtered values, power estimates or spike decisions in FlashRT.</p>
 <h2>Input and reference</h2>
 <p>I generated one second of three sinusoids at 30 Hz, 1 kHz and 10 kHz. Each channel was sampled at 30 kHz. I processed all 30,000 frames in one call, then repeated the run at ten block sizes.</p>
 <p>With the same processing state across calls, every result matched the continuous run across all 90,000 channel samples. The controls show measurements from Linux x86-64 with GCC 14.2 and C++20.</p>
@@ -37,5 +43,5 @@
 <p>This test covers continuity on one CPU build. The reference uses the same implementation as the block test, so a defect shared by both paths could pass.</p>
 <div class="links"><a href="data/chunks.cpp">C++ test</a><a href="data/chunks.csv">Results CSV</a><a href="https://github.com/adityamourya-hub/-FlashRT/tree/30a4037fafb0d4281a9157e17377105a60478a42">FlashRT revision</a></div></article><div class="next">Related &nbsp;<a href="deadline.html">Scheduling sensor updates against a deadline</a></div>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

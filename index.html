@@ -2,60 +2,77 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditya Mourya · RTL design, embedded systems and robotics</title>
-<meta name="description" content="Aditya Mourya, Electronics and Communication Engineering student at NSUT, Delhi. RTL design and verification, embedded and robotics software, computer vision and open source.">
-<meta property="og:title" content="Aditya Mourya · RTL design, embedded systems and robotics">
-<meta property="og:description" content="Aditya Mourya, Electronics and Communication Engineering student at NSUT, Delhi. RTL design and verification, embedded and robotics software, computer vision and open source.">
+<title>Aditya Mourya</title>
+<meta name="description" content="Aditya Mourya works on small models, small hardware and open-source AI you can run yourself. Engineering student in Delhi.">
+<meta property="og:title" content="Aditya Mourya">
+<meta property="og:description" content="Aditya Mourya works on small models, small hardware and open-source AI you can run yourself. Engineering student in Delhi.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
+<script defer src="names.js"></script>
+<script defer src="names-demo.js"></script>
 </head><body class="home">
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
 <div class="intro">
 <h1>Aditya Mourya</h1>
-<p class="role">RTL design and verification · Embedded systems · Robotics</p>
-<p>I’m a final-year Electronics and Communication Engineering student at <a href="https://www.nsut.ac.in/">NSUT</a>, Delhi.</p>
-<p>I design and verify digital hardware, mostly for event cameras, neural networks and RISC-V. I also write software for robots and sensors, and fix bugs in open-source projects. At NSUT’s Advanced CASP Research Lab, I built an <a href="casp.html">event-camera interface on an Artix-7 FPGA</a>.</p>
-<div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://www.linkedin.com/in/aditya-mourya-665387215/">LinkedIn</a><a href="Aditya-Mourya.pdf">CV (PDF)</a></div></div>
-<section id="work-with-me"><div class="section-head"><h2>What I can do for your team</h2></div>
-<ul class="work"><li><div class="category">RTL design and verification</div><div><p>I write Verilog and SystemVerilog RTL and self-checking testbenches, and compare designs with a golden reference model. I injected 18 faults into my <a href="https://github.com/adityamourya-hub/rv32i-pipelined-processor">RISC-V processor</a> and <a href="https://github.com/adityamourya-hub/apb-uart-ip">UART IP core</a>, and the tests caught them all.</p></div></li>
-<li><div class="category">Embedded and robotics software</div><div><p>I write ROS 2 nodes and ESP32 firmware with micro-ROS, and work on localisation, obstacle avoidance and mapping. My results so far are from simulation. <a href="projects.html#robotics">Robotics projects</a></p></div></li>
-<li><div class="category">Computer vision and sensor fusion</div><div><p>I build object trackers with Kalman filters and optical flow, and combine wheel odometry, IMU and LiDAR with an EKF. I check results against real footage where I have it, which is how I found <a href="parcels.html">why my parcel tracker miscounted</a>.</p></div></li>
-<li><div class="category">ML evaluation and edge inference</div><div><p>I test models on data they haven’t seen and against a simple baseline, as in my <a href="forecast.html">walk-forward forecasting study</a>. I also wrote a PyTorch ExecuTorch patch for <a href="four-bits.html">INT4 weights</a> on Arm Cortex-M.</p></div></li>
-<li><div class="category">Debugging and regression testing</div><div><p>I start with the smallest input that reproduces a bug, fix it, and keep that input as a regression test. FreeBSD Kyua, GraphiQL, GNU Radio World, LocalAI and Hermes Agent Self-Evolution have <a href="open-source.html">merged my changes</a>.</p></div></li></ul>
-<p class="hire">I’m open to internships and collaborations in embedded systems, FPGA design, robotics, computer vision, ML evaluation and systems software. <a href="mailto:aditya.mourya.ug22@nsut.ac.in">Get in touch</a> or see <a href="now.html">what I’m working on now</a>.</p></section>
-<section><div class="section-head"><h2>Selected work</h2><a href="projects.html">All projects <span aria-hidden="true">→</span></a></div>
-<ul class="work"><li><div class="category">RTL design</div><div><h3><a href="https://github.com/adityamourya-hub/rv32i-pipelined-processor">RV32I RISC-V processor with a five-stage pipeline</a></h3><p>A small in-order processor with forwarding and hazard detection. I checked it against a Python instruction-set simulator using directed and constrained-random tests. All 89 simulation runs passed, and the tests caught all ten injected faults. It hasn’t run on a board yet.</p><p class="stack">SystemVerilog · Verilator · Yosys · Python</p></div></li>
-<li><div class="category">FPGA accelerator</div><div><h3><a href="https://github.com/adityamourya-hub/fpga_dvs_event_processing">Spiking neural network for event-camera motion</a></h3><p>An FPGA design that tells six motion patterns apart. A quantised spiking neural network scores the events and a RISC-V core picks the answer. Accuracy is 97.6% of time steps on synthetic data, leaving out the first 200 ms of each motion. Board and live camera tests are still to come.</p><p class="stack">Verilog · iCE40 · RISC-V firmware in C · Python</p></div></li>
-<li><div class="category">Computer vision</div><div><h3><a href="parcels.html">Multi-object tracking on a conveyor belt</a></h3><p>A tracker that counts parcels from video. On real footage it counted ten when eight had crossed. I checked the video against the timestamps and found three extra counts and one miss. The synthetic test had passed, 14 for 14.</p><p class="stack">OpenCV · Kalman filter · Optical flow · Python</p></div></li>
-<li><div class="category">Robotics</div><div><h3><a href="projects.html#robotics">Sensor fusion and autonomous navigation</a></h3><p>Software that helps robots find their position, avoid obstacles and map a warehouse. In a wheel-slip simulation, fusing the IMU with wheel odometry cut position RMSE from 0.761 m to 0.138 m.</p><p class="stack">ROS 2 · EKF · micro-ROS · Nav2 · SLAM Toolbox</p></div></li>
-<li><div class="category">Signal processing</div><div><h3><a href="streaming-state.html">FlashRT, a streaming signal runtime in C++20</a></h3><p>FlashRT filters a signal in small blocks as it arrives. The result should be the same however the signal is split, and it was, across ten block sizes. When I reset the filter state every 128 frames, 1,424 of 90,000 spike decisions changed.</p><p class="stack">C++20 · CMake · CTest</p></div></li>
+<p>The first computers filled a room, and people queued for a turn. Then the machine moved to the desk, and a generation learned by taking it apart. AI has gone back into the room. You ask through a window, and the window keeps notes.</p>
+<p>I work on bringing it back to the desk, with models small enough for hardware you own and code you’re allowed to open. I study engineering at <a href="https://www.nsut.ac.in/">NSUT</a> in Delhi, and I do most of this in public, inside other people’s projects.</p>
+<div class="links"><a href="https://github.com/adityamourya-hub">GitHub</a><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://www.linkedin.com/in/aditya-mourya-665387215/">LinkedIn</a><a href="https://x.com/AdityaMouryax">X</a><a href="cv.html">CV</a></div></div>
+<section id="demo"><h2>A model that stays here</h2>
+<p>This one is running in your browser. It’s tiny, and all it knows is first names. Turn off your Wi-Fi and it will go on inventing them.</p>
+<div class="panel" id="names" data-bits="4" hidden>
+<div class="ask"><label>Start with<input id="start-with" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="any letters"></label><button class="go" type="button">Make names</button></div>
+<p class="made" aria-live="polite"></p>
+<p class="small told"></p></div>
+<noscript><p class="small">The model needs JavaScript to run.</p></noscript>
+<p><a href="small-model.html">How I made it, and what it forgets at four bits</a></p></section>
+<section id="tpu"><h2>A machine that only multiplies</h2>
+<p>Under the conversation, a language model is mostly multiplying grids of numbers. I’m designing a chip that does this and little else, on a board made for students. In simulation every number comes out right. Simulation is forgiving, and the real board comes next.</p>
+<figure class="die"><a href="tpu.html"><img src="img/tpu-die.webp" width="1410" height="892" alt="The chip design laid out inside the FPGA. Columns of blue multipliers and orange memory blocks, joined by a dense web of green wires."></a><figcaption>An early version, laid out inside the FPGA. Blue multiplies, orange remembers, and green is wire.</figcaption></figure>
+<p><a href="tpu.html">The story so far</a></p></section>
+<section id="devices"><h2>Where models have to live</h2>
+<p>Every size of machine has its own way of refusing a model. I look for the refusal and send a fix.</p>
+<ul class="work">
+<li><div class="category">Microcontroller</div><div><h3><a href="https://github.com/pytorch/executorch/pull/26776">Two weights in one byte</a></h3><p>The chips in sensors and appliances have very little memory. My patch lets PyTorch’s ExecuTorch store a layer’s weights at half their usual size there. It’s in review.</p><p class="use">For a doorbell, a hearing aid or a machine sensor that has to recognise something on a small battery.</p><p class="stack">ExecuTorch · Arm Cortex-M</p></div></li>
+<li><div class="category">Phone</div><div><h3><a href="https://github.com/adityamourya-hub/pocketbench">A stopwatch for models on phones</a></h3><p>PocketBench is an Android app that times a language model on your own phone, then keeps it running for ten minutes to see what heat does to it. It throws out any run it can’t trust. It’s new, and I don’t have phone results to show yet.</p><p class="use">For choosing a model your users’ phones can keep up with, before you ship it.</p><p class="stack">PocketBench · Kotlin, Python, RunAnywhere SDK</p></div></li>
+<li><div class="category">Your own computer</div><div><h3><a href="https://github.com/mudler/LocalAI/commit/9c866d4543df0ee812412326f0524dafb3377a59">Letting existing apps talk to a local model</a></h3><p>LocalAI stands in for a cloud service on your own machine. It turned away some requests from OpenAI’s .NET library, and now it takes them. Merged.</p><p class="use">For a clinic, a law office or anyone else whose documents shouldn’t leave the building.</p><p class="stack">LocalAI · Go</p></div></li>
+<li><div class="category">GPU</div><div><h3><a href="https://github.com/luminal-ai/luminal/pull/744">Reading memory that isn’t there</a></h3><p>Give Luminal’s compiled code an empty input and it could read from just before the start of its data, without a word. I traced it and sent a fix. It’s in review.</p><p class="use">For chat models, whose memory of the conversation starts out empty every time.</p><p class="stack">Luminal · Rust, CUDA, Metal</p></div></li>
+<li><div class="category">Several computers</div><div><h3><a href="https://github.com/exo-explore/exo/pull/2657">Messages that arrive in pieces</a></h3><p>exo spreads one model over a few machines. A tool call cut in the wrong place came out as ordinary text. My fix covers every way of cutting it. It’s in review.</p><p class="use">For a lab or a household with a few computers and one model too big for any of them.</p><p class="stack">exo · Python</p></div></li>
 </ul></section>
-<section id="tech-stack"><div class="section-head"><h2>Technical skills</h2><a href="projects.html">See projects <span aria-hidden="true">→</span></a></div>
-<ul class="items">
-<li><strong>RTL design and verification</strong><p>Verilog, SystemVerilog · Verilator, Icarus Verilog, Yosys, Vivado · self-checking testbenches, constrained-random tests, functional coverage, fault injection, clock-domain crossing</p></li>
-<li><strong>Embedded and robotics</strong><p>ESP32, micro-ROS, ROS 2, Gazebo, Nav2, SLAM Toolbox · sensor fusion, EKF localisation, frontier exploration</p></li>
-<li><strong>Programming</strong><p>Python, C++, C, TypeScript, Go, SQL · Linux, Git, CMake</p></li>
-<li><strong>Computer vision</strong><p>OpenCV · object detection, multi-object tracking, Kalman filters, optical flow</p></li>
-<li><strong>Machine learning and data</strong><p>PyTorch, scikit-learn, NumPy, pandas, SciPy · time-series forecasting, walk-forward evaluation, INT4 weight packing</p></li>
-<li><strong>Backend and APIs</strong><p>FastAPI, SQLite, SQLAlchemy, Pydantic · HTTP APIs, transactions, concurrency tests</p></li>
-<li><strong>Testing and tooling</strong><p>pytest, CTest, GitHub Actions, Docker · regression tests, reproducible builds</p></li>
+<section id="right"><h2>On things that pass</h2>
+<p>A test is a small authority. It says “pass” and everyone stops looking. I’ve learned to look a little longer.</p>
+<ul class="work">
+<li><div class="category">Test runner</div><div><h3><a href="https://github.com/freebsd/kyua/pull/434">Failures that counted as passes</a></h3><p>FreeBSD’s test runner could forgive a failing test for having “skip” in its name. A test called “skiplist insertion” could break and nobody would hear. Merged.</p><p class="use">For anyone who ships software because the tests were green.</p><p class="stack">FreeBSD Kyua · C++</p></div></li>
+<li><div class="category">Evaluation</div><div><h3><a href="score.html">Full marks for a missing answer</a></h3><p>A scoring tool for AI agents gave two out of two when only one answer existed. Both questions had the same wording, so it counted one answer twice. Merged.</p><p class="use">For teams that choose between AI agents by their scores.</p><p class="stack">Hermes Agent Self-Evolution · Python</p></div></li>
+<li><div class="category">Vision</div><div><h3><a href="parcels.html">Perfect on my video, wrong on a real one</a></h3><p>My parcel counter scored 14 out of 14 on footage I had generated. On a real belt it counted ten when eight had gone past.</p><p class="use">For warehouses, where a count that’s off by two is a missing parcel.</p><p class="stack">OpenCV · Python</p></div></li>
+</ul>
+<p class="hire">The rest is under <a href="projects.html">work</a>: a streaming runtime, a booking system, robots and a RISC-V processor.</p></section>
+<section id="notes"><div class="section-head"><h2>Notes</h2><a href="writing.html">All notes <span aria-hidden="true">→</span></a></div>
+<ul class="items short">
+<li><a href="small-model.html">What a model forgets at four bits</a></li>
+<li><a href="tpu.html">A machine that only multiplies</a></li>
+<li><a href="streaming-state.html">The same signal, cut ten ways</a></li>
+<li><a href="booking.html">Ten callers and one appointment</a></li>
+<li><a href="four-bits.html">A bug that a round trip can’t see</a></li>
 </ul></section>
-<section><div class="section-head"><h2>Engineering notes</h2><a href="writing.html">All writing <span aria-hidden="true">→</span></a></div>
-<ul class="items">
-<li><div class="row"><h3><a href="score.html">Request matching in Hermes</a></h3><small>Open source</small></div></li>
-<li><div class="row"><h3><a href="one-microsecond.html">Spike timing across clock domains</a></h3><small>Digital design</small></div></li>
-<li><div class="row"><h3><a href="drift.html">Position drift from accelerometer bias</a></h3><small>Inertial sensing</small></div></li>
-</ul></section>
+<section id="now"><h2>Lately</h2>
+<p>Building <a href="https://github.com/adityamourya-hub/pocketbench">PocketBench</a>, to time language models on phones. Running GGUF models with llama.cpp on a 16 GB MacBook Air, and writing attention kernels for its GPU in Metal. Extending the ExecuTorch work from linear layers to convolutions. Getting the chip ready for its first real board.</p>
+<p>I’m looking for an internship. If you’re making models run on ordinary devices, or you have a bug nobody can explain, <a href="mailto:aditya.mourya.ug22@nsut.ac.in">write to me</a>.</p></section>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

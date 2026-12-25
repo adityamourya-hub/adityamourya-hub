@@ -7,23 +7,33 @@
 <meta property="og:title" content="Now · Aditya Mourya">
 <meta property="og:description" content="Current work on an FPGA accelerator, a measurement board and parcel tracking. December 2026.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/now.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/now.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html" aria-current="location">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html" aria-current="location">About</a><a href="projects.html">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
 <h1>Now</h1>
-<p class="small">New Delhi · Updated 24 December 2026</p>
+<p class="small">New Delhi · Updated 25 December 2026</p>
 <h2>Attention on a small FPGA</h2>
-<p>I’m building an 8 × 8 systolic array that computes transformer attention, aimed at the Basys 3 board. In simulation, every output word matches the reference model. I still need to build it in Vivado and run it on hardware.</p>
+<p>I’m designing a small AI chip for the Basys 3 board. In simulation, every number it produces matches the reference model. I still need to build it in Vivado and run it on hardware. <a href="tpu.html">Here’s the story so far</a>.</p>
+<h2>PocketBench</h2>
+<p>I’m building <a href="https://github.com/adityamourya-hub/pocketbench">an Android app</a> that times language models on real phones and watches what happens as they heat up. Next I need results from an actual phone.</p>
+<h2>Local models</h2>
+<p>I run GGUF models with llama.cpp on a 16 GB MacBook Air and write attention kernels for its GPU in Metal. I’m also extending my ExecuTorch patch from linear layers to convolutions, and I’ve written up <a href="small-model.html">what a small model forgets at four bits</a>.</p>
 <h2>A measurement board for it</h2>
 <p>I’ve designed an add-on board that gives the FPGA a faster USB link and measures the energy used per inference. The layout is finished, but no board has been ordered or tested.</p>
 <h2>Conveyor tracking</h2>
@@ -31,8 +41,8 @@
 <h2>FPGA simulation</h2>
 <p>In the Python model, a burst starting at 963 µs produces a spike. At 964 µs it doesn’t. I plan to <a href="one-microsecond.html">replay both inputs</a> in the Verilog testbench and compare the output addresses and clock cycles.</p>
 <h2>Availability</h2>
-<p>I’m looking for internships and early-career roles in embedded systems, machine learning and software engineering. I’m also open to <a href="open-source.html">open-source collaboration</a>.</p>
+<p>I’m looking for internships and early-career roles in software engineering, machine learning systems and hardware. I’m also open to <a href="open-source.html">open-source collaboration</a>.</p>
 <div class="links"><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="cv.html">CV</a><a href="reading.html">Reading notes</a></div>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

@@ -7,20 +7,26 @@
 <meta property="og:title" content="Estimating motion from brightness changes · Aditya Mourya">
 <meta property="og:description" content="A sequence of brightness changes at neighbouring pixels can be used to estimate speed if the changes come from a single moving edge.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/motion.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/motion.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Synthetic events</div><h1>Estimating motion from brightness changes</h1><p class="lead">A sequence of brightness changes at neighbouring pixels can be used to estimate speed if the changes come from a single moving edge.</p>
+<article><div class="kicker"><a href="experiments.html">Lab</a> <span>/</span> Synthetic events</div><h1>Estimating motion from brightness changes</h1><p class="lead">A sequence of brightness changes at neighbouring pixels can be used to estimate speed if the changes come from a single moving edge.</p>
 <p>The example has four pixels in a row. The delay between consecutive events is fixed. I calculate speed in pixels per second by dividing the one-pixel spacing by the elapsed time in seconds. The order of the addresses sets the sign.</p>
 <form id="lab" class="lab" data-test="motion" hidden>
 <div class="controls"><label>Address order<select name="direction"><option value="1" selected>Increasing</option><option value="-1">Decreasing</option></select></label><label>Time per pixel <output for="delay">20 ms</output><input id="delay" name="delay" type="range" min="1" max="100" step="1" value="20" data-unit=" ms"></label></div>
@@ -34,5 +40,5 @@
 <p>The addresses and timestamps alone cannot distinguish the two cases. An estimator that reports motion has assumed something about the scene. To check that assumption I would compare both inputs before adding any other sensor data.</p>
 <div class="links"><a href="https://arxiv.org/abs/1904.08405">Event-based vision survey</a></div></article><div class="next">Related &nbsp;<a href="casp.html">Event camera interface on an Artix-7 FPGA</a></div>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

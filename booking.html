@@ -7,20 +7,26 @@
 <meta property="og:title" content="Preventing overlapping bookings in SQLite · Aditya Mourya">
 <meta property="og:description" content="I built a booking API for an English and German phone receptionist. The API checks for overlapping appointments inside a SQLite write transaction.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/booking.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/booking.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html" aria-current="location">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html" aria-current="location">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="projects.html">Projects</a> <span>/</span> Backend software</div><h1>Preventing overlapping bookings in SQLite</h1><p class="lead">I built a booking API for an English and German phone receptionist. The API checks for overlapping appointments inside a SQLite write transaction.</p>
+<article><div class="kicker"><a href="projects.html">Work</a> <span>/</span> Backend software</div><h1>Preventing overlapping bookings in SQLite</h1><p class="lead">I built a booking API for an English and German phone receptionist. The API checks for overlapping appointments inside a SQLite write transaction.</p>
 <p>The prototype uses a fictional physiotherapy clinic. Two callers can receive offers for the same practitioner before either one books. The service has to check the calendar again when a caller accepts.</p>
 <h2>Checking the interval</h2>
 <p>An appointment from 10:00 to 10:45 overlaps one starting at 10:30. A unique constraint on the start time accepts both. A second appointment starting at 10:45 is valid.</p>
@@ -41,5 +47,5 @@
 <p>I tested decisions, consent and handoffs in 50 scripted conversations offline. I haven’t measured recognition accuracy or latency on live phone calls.</p>
 <div class="links"><a href="https://github.com/adityamourya-hub/physio-voice-agent/blob/f4f2025c9fbc46ed0f12ab140636b44f2c04608d/src/physio_agent/clinic/service.py">Booking service</a><a href="https://github.com/adityamourya-hub/physio-voice-agent/blob/f4f2025c9fbc46ed0f12ab140636b44f2c04608d/src/physio_agent/clinic/db.py">Transaction setup</a><a href="https://github.com/adityamourya-hub/physio-voice-agent/blob/f4f2025c9fbc46ed0f12ab140636b44f2c04608d/tests/unit/test_booking_api.py">HTTP tests</a><a href="https://github.com/adityamourya-hub/physio-voice-agent/blob/f4f2025c9fbc46ed0f12ab140636b44f2c04608d/PROJECT_STATUS.md">Test log</a><a href="https://github.com/adityamourya-hub/physio-voice-agent">Repository</a></div></article><div class="next">Related &nbsp;<a href="replay.html">Comparing simulation runs frame by frame</a></div>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

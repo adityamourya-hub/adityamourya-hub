@@ -7,20 +7,26 @@
 <meta property="og:title" content="Forecasting 15-minute gold returns · Aditya Mourya">
 <meta property="og:description" content="I evaluated seven models against a forecast of zero for the next 15-minute gold return. The best model depended on the error metric.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/forecast.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/forecast.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html" aria-current="location">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html" aria-current="location">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="projects.html">Projects</a> <span>/</span> Machine learning</div><h1>Forecasting 15-minute gold returns</h1><p class="lead">I evaluated seven models against a forecast of zero for the next 15-minute gold return. The best model depended on the error metric.</p>
+<article><div class="kicker"><a href="projects.html">Work</a> <span>/</span> Machine learning</div><h1>Forecasting 15-minute gold returns</h1><p class="lead">I evaluated seven models against a forecast of zero for the next 15-minute gold return. The best model depended on the error metric.</p>
 <h2>Training and evaluation</h2>
 <p>The data contained 230,400 fifteen-minute bars from May 2012 to March 2022. At each cut-off I fitted the models on up to 12,000 earlier examples, froze them and predicted the next block of up to 960 observations. Across 232 test windows that gave 222,203 held-out forecasts per model.</p>
 <p>A row before the cut-off can still require a later price to calculate its target. I excluded any row whose outcome was unavailable at prediction time. I fitted the scalers, principal components and autoencoder inside each training window.</p>
@@ -39,5 +45,5 @@
 <p>For the tenth of observations with the largest predicted moves, the mean prediction was 16.03 basis points and the actual mean was 12.79. The model overestimated the size of the moves in that group.</p>
 <div class="links"><a href="https://github.com/adityamourya-hub/mcnelis-neural-net/blob/af23e5ad8ed66472a7491162df4965d4002ce128/xaubot/evaluation.py">Evaluation loop</a><a href="https://github.com/adityamourya-hub/mcnelis-neural-net/blob/af23e5ad8ed66472a7491162df4965d4002ce128/xaubot/models.py">Model code</a><a href="https://github.com/adityamourya-hub/mcnelis-neural-net/blob/af23e5ad8ed66472a7491162df4965d4002ce128/config/m15.json">Run configuration</a><a href="https://github.com/adityamourya-hub/mcnelis-neural-net/blob/af23e5ad8ed66472a7491162df4965d4002ce128/docs/figures/real_run_summary.json">Results JSON</a><a href="https://github.com/adityamourya-hub/mcnelis-neural-net">Repository</a></div></article><div class="next">Related &nbsp;<a href="room.html">Testing for room bias in Wi-Fi activity recognition</a></div>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

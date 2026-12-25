@@ -7,20 +7,26 @@
 <meta property="og:title" content="Scheduling sensor updates against a deadline · Aditya Mourya">
 <meta property="og:description" content="I compared first-come, first-served scheduling with earliest-deadline-first scheduling for two jobs on one processor.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/deadline.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/deadline.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="location">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="experiments.html">Experiments</a> <span>/</span> Scheduling model</div><h1>Scheduling sensor updates against a deadline</h1><p class="lead">I compared first-come, first-served scheduling with earliest-deadline-first scheduling for two jobs on one processor.</p>
+<article><div class="kicker"><a href="experiments.html">Lab</a> <span>/</span> Scheduling model</div><h1>Scheduling sensor updates against a deadline</h1><p class="lead">I compared first-come, first-served scheduling with earliest-deadline-first scheduling for two jobs on one processor.</p>
 <p>Both jobs are ready at time zero. I put the background job into the queue first to break the tie. It has a 100 ms deadline. The sensor update takes 2 ms and is due at 4 ms.</p>
 <form id="lab" class="lab" data-test="deadline" hidden>
 <div class="controls"><label>Background task <output for="duration">9 ms</output><input id="duration" name="duration" type="range" min="1" max="40" step="1" value="9" data-unit=" ms"></label></div>
@@ -34,5 +40,5 @@
 <p>This example uses illustrative durations. The linked FlashRT tests check the scheduling policies with their own inputs.</p>
 <div class="links"><a href="https://github.com/adityamourya-hub/-FlashRT/blob/main/tests/test.cpp">Scheduling tests</a></div></article><div class="next">Related &nbsp;<a href="streaming-state.html">Testing signal processing across block sizes</a></div>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>

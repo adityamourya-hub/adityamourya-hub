@@ -2,25 +2,41 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Experiments · Aditya Mourya</title>
+<title>Lab · Aditya Mourya</title>
 <meta name="description" content="Interactive experiments in signal processing, machine learning, scheduling, model evaluation and sound.">
-<meta property="og:title" content="Experiments · Aditya Mourya">
+<meta property="og:title" content="Lab · Aditya Mourya">
 <meta property="og:description" content="Interactive experiments in signal processing, machine learning, scheduling, model evaluation and sound.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/experiments.html">
+<meta property="og:image" content="https://adityamourya-hub.github.io/adityamourya-hub/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@AdityaMouryax">
+<link rel="canonical" href="https://adityamourya-hub.github.io/adityamourya-hub/experiments.html">
+<link rel="alternate" type="application/atom+xml" title="Notes by Aditya Mourya" href="feed.xml">
 <meta name="theme-color" content="#fcfcfa">
 <link rel="preload" href="fonts/DMSans_400Regular.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('am-theme')||'light'}catch{}</script>
 <script defer src="main.js?v=4"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
 <a class="brand" href="index.html" aria-label="Aditya Mourya, home">am<span>.</span></a>
-<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="writing.html">Writing</a><a href="cv.html">CV</a></nav>
+<nav aria-label="Main" id="nav"><a href="about.html">About</a><a href="projects.html">Work</a><a href="open-source.html">Open source</a><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Lab</a><a href="writing.html">Notes</a><a href="cv.html">CV</a></nav>
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<h1>Experiments</h1><p class="lead">Small tests you can try in your browser. Each one asks a question that came up while I was building something. Some recalculate as you move a control, and others replay results I recorded earlier. Sound plays only when you press play.</p><h2>Sensors and electronics</h2><ul class="items">
+<h1>Lab</h1><p class="lead">Small experiments you can try in your browser. Each one asks a question that came up while I was building something. Some recalculate as you move a control, and others replay results I recorded earlier. Sound plays only when you press play.</p><h2>Software and inference</h2><ul class="items">
+<li><div class="row"><h3><a href="small-model.html">A language model that runs in the page</a></h3><small>Live model</small></div><p>It invents first names. Take bits away from its weights and watch it lose the thread.</p></li>
+<li><div class="row"><h3><a href="tpu.html">A grid of multipliers, one tick at a time</a></h3><small>Recorded simulation</small></div><p>Step through 64 cells of my AI chip as they pass numbers to each other and build up an answer.</p></li>
+<li><div class="row"><h3><a href="score.html">Matching Hermes predictions to request IDs</a></h3><small>Example records</small></div><p>An evaluator gave full marks for two requests when it had a prediction for only one. Matching the request ID as well as the text gives the correct 1 out of 2.</p></li>
+<li><div class="row"><h3><a href="booking.html">Preventing overlapping bookings in SQLite</a></h3><small>Transaction example</small></div><p>A visit at 10:30 overlaps one from 10:00 to 10:45, but comparing start times misses it. Try two callers booking at once.</p></li>
+<li><div class="row"><h3><a href="streaming-state.html">Testing signal processing across block sizes</a></h3><small>Recorded CPU results</small></div><p>Splitting a signal into blocks shouldn’t change the result. It didn’t while the filter kept its memory. Resetting that every 128 frames changed 1,424 of 90,000 spike decisions.</p></li>
+<li><div class="row"><h3><a href="deadline.html">Scheduling sensor updates against a deadline</a></h3><small>Scheduling model</small></div><p>A 2 ms sensor update is due at 4 ms, but a 9 ms job is ahead of it. In queue order it finishes 7 ms late. Running the earliest deadline first gets it done at 2 ms.</p></li>
+<li><div class="row"><h3><a href="replay.html">Comparing simulation runs frame by frame</a></h3><small>Simulation</small></div><p>One extra input on a single frame makes two identical simulations drift apart. Change the frame and find where they first differ.</p></li>
+<li><div class="row"><h3><a href="four-bits.html">Packing signed 4-bit weights</a></h3><small>Byte calculator</small></div><p>Two 4-bit weights fit in one byte. If the packer and decoder both swap the order, a round-trip test still passes, so I check the byte itself.</p></li>
+<li><div class="row"><h3><a href="sixteen.html">Weight storage in a 16 MiB memory budget</a></h3><small>Memory calculator</small></div><p>How many weights fit in 16 MiB? With 2 MiB set aside, about 117 million at one bit each. A running model also needs memory for activations and buffers.</p></li>
+</ul><h2>Sensors and electronics</h2><ul class="items">
 <li><div class="row"><h3><a href="one-microsecond.html">Spike timing at a clock boundary</a></h3><small>Simulation</small></div><p>Four events make a simulated neuron fire if they start at 963 µs. Start them at 964 µs and it stays silent, because the clock ticks before the last one arrives.</p></li>
 <li><div class="row"><h3><a href="decoder.html">Event decoding in Verilog</a></h3><small>Address calculator</small></div><p>Pick a pixel and see which of 256 neurons it reaches. A real spike can come out as all zeros, so the receiver has to check the valid signal.</p></li>
 <li><div class="row"><h3><a href="wheel-slip.html">Robot localisation during wheel slip</a></h3><small>Recorded simulation</small></div><p>With slipping wheels, a robot’s position error was 0.761 m. Adding an IMU cut it to 0.138 m. LiDAR saved only another 4 mm.</p></li>
@@ -29,14 +45,6 @@
 <li><div class="row"><h3><a href="assam.html">Satellite coverage of floods in Assam</a></h3><small>Recorded model output</small></div><p>How likely is a satellite to get an image within 48 hours of a flood peak? In my model the median is 87% for open radar. For optical cameras with 80% of passes cloudy, it’s 31%.</p></li>
 <li><div class="row"><h3><a href="ten-events.html">Sonifying event camera data</a></h3><small>Audio synthesis</small></div><p>Ten made-up camera events played as sound, slowed down 3,000 times. Lower the neuron’s threshold from 1,024 to 512 and two spikes become four.</p></li>
 <li><div class="row"><h3><a href="invisible.html">Amplitude modulation of a 220 Hz tone</a></h3><small>Audio synthesis</small></div><p>Turn a tone’s volume up and down slowly and you hear each change. Speed it up and you start to hear extra frequencies in the tone.</p></li>
-</ul><h2>Software and inference</h2><ul class="items">
-<li><div class="row"><h3><a href="score.html">Matching Hermes predictions to request IDs</a></h3><small>Example records</small></div><p>An evaluator gave full marks for two requests when it had a prediction for only one. Matching the request ID as well as the text gives the correct 1 out of 2.</p></li>
-<li><div class="row"><h3><a href="booking.html">Preventing overlapping bookings in SQLite</a></h3><small>Transaction example</small></div><p>A visit at 10:30 overlaps one from 10:00 to 10:45, but comparing start times misses it. Try two callers booking at once.</p></li>
-<li><div class="row"><h3><a href="streaming-state.html">Testing signal processing across block sizes</a></h3><small>Recorded CPU results</small></div><p>Splitting a signal into blocks shouldn’t change the result. It didn’t while the filter kept its memory. Resetting that every 128 frames changed 1,424 of 90,000 spike decisions.</p></li>
-<li><div class="row"><h3><a href="deadline.html">Scheduling sensor updates against a deadline</a></h3><small>Scheduling model</small></div><p>A 2 ms sensor update is due at 4 ms, but a 9 ms job is ahead of it. In queue order it finishes 7 ms late. Running the earliest deadline first gets it done at 2 ms.</p></li>
-<li><div class="row"><h3><a href="replay.html">Comparing simulation runs frame by frame</a></h3><small>Simulation</small></div><p>One extra input on a single frame makes two identical simulations drift apart. Change the frame and find where they first differ.</p></li>
-<li><div class="row"><h3><a href="four-bits.html">Packing signed 4-bit weights</a></h3><small>Byte calculator</small></div><p>Two 4-bit weights fit in one byte. If the packer and decoder both swap the order, a round-trip test still passes, so I check the byte itself.</p></li>
-<li><div class="row"><h3><a href="sixteen.html">Weight storage in a 16 MiB memory budget</a></h3><small>Memory calculator</small></div><p>How many weights fit in 16 MiB? With 2 MiB set aside, about 117 million at one bit each. A running model also needs memory for activations and buffers.</p></li>
 </ul><h2>Machine learning and dynamics</h2><ul class="items">
 <li><div class="row"><h3><a href="parcels.html">Parcel tracking on a conveyor belt</a></h3><small>Recorded crossings</small></div><p>Eight parcels crossed and my tracker counted ten. Replay the crossings to see how a rule that improves the total can still drop a real parcel.</p></li>
 <li><div class="row"><h3><a href="forecast.html">Forecasting 15-minute gold returns</a></h3><small>Recorded scores</small></div><p>Seven models try to beat a forecast of zero. Zero has the lowest root mean square error, but a different model leads on mean absolute error.</p></li>
@@ -46,5 +54,5 @@
 <li><div class="row"><h3><a href="energy.html">Energy error in two Euler methods</a></h3><small>Numerical simulation</small></div><p>Two ways to simulate the same pendulum. Change the step size and compare how far each one’s energy moves from the true value.</p></li>
 </ul>
 </main>
-<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a class="end" href="#content">Back to top ↑</a></footer>
+<footer><a href="mailto:aditya.mourya.ug22@nsut.ac.in">Email</a><a href="https://github.com/adityamourya-hub">GitHub</a><a href="https://x.com/AdityaMouryax">X</a><a href="now.html">Now</a><a href="reading.html">Reading</a><a href="feed.xml">RSS</a><a class="end" href="#content">Back to top ↑</a></footer>
 </body></html>
