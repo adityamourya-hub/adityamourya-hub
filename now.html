@@ -28,13 +28,13 @@
 <main id="content">
 <h1>Now</h1>
 <p class="small">New Delhi · Updated 25 December 2026</p>
-<h2>Attention on a small FPGA</h2>
+<h2>AI chip on an FPGA</h2>
 <p>I’m designing a small AI chip for the Basys 3 board. In simulation, every number it produces matches the reference model. I still need to build it in Vivado and run it on hardware. <a href="tpu.html">Here’s the story so far</a>.</p>
 <h2>PocketBench</h2>
 <p>I’m building <a href="https://github.com/adityamourya-hub/pocketbench">an Android app</a> that times language models on real phones and watches what happens as they heat up. Next I need results from an actual phone.</p>
 <h2>Local models</h2>
-<p>I run GGUF models with llama.cpp on a 16 GB MacBook Air and write attention kernels for its GPU in Metal. I’m also extending my ExecuTorch patch from linear layers to convolutions, and I’ve written up <a href="small-model.html">what a small model forgets at four bits</a>.</p>
-<h2>A measurement board for it</h2>
+<p>I run GGUF models with llama.cpp on a 16 GB MacBook Air and write attention kernels for its GPU in Metal. I’m also extending my ExecuTorch patch from linear layers to convolutions, and I’ve written up <a href="small-model.html">how a small model does at 4 bits</a>.</p>
+<h2>Add-on board for the AI chip</h2>
 <p>I’ve designed an add-on board that gives the FPGA a faster USB link and measures the energy used per inference. The layout is finished, but no board has been ordered or tested.</p>
 <h2>Conveyor tracking</h2>
 <p>In <a href="parcels.html">one recording</a>, a duplicate count and a missed parcel cancel out. Two more false counts remain. I want to match each crossing to a physical parcel and track misses and duplicates separately. The first step is to label the crossing times by hand.</p>

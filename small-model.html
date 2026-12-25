@@ -2,9 +2,9 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What a model forgets at four bits · Aditya Mourya</title>
+<title>Running a small language model at 4 bits · Aditya Mourya</title>
 <meta name="description" content="I trained a tiny language model that runs in the page, rounded its weights from 32 bits to 2, and measured what it lost, in JavaScript and in ExecuTorch.">
-<meta property="og:title" content="What a model forgets at four bits · Aditya Mourya">
+<meta property="og:title" content="Running a small language model at 4 bits · Aditya Mourya">
 <meta property="og:description" content="I trained a tiny language model that runs in the page, rounded its weights from 32 bits to 2, and measured what it lost, in JavaScript and in ExecuTorch.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://adityamourya-hub.github.io/adityamourya-hub/small-model.html">
@@ -28,7 +28,7 @@
 <div class="actions"><button id="theme" hidden>Dark mode</button><button aria-expanded="false" aria-controls="nav" id="menu" hidden>Menu</button></div>
 </div></header>
 <main id="content">
-<article><div class="kicker"><a href="writing.html">Notes</a> <span>/</span> Local models</div><h1>What a model forgets at four bits</h1>
+<article><div class="kicker"><a href="writing.html">Notes</a> <span>/</span> Local models</div><h1>Running a small language model at 4 bits</h1>
 <p class="lead">I trained a language model small enough to live in this page, then rounded its numbers until it lost the plot.</p>
 <div class="panel" id="names" data-bits="4" hidden>
 <div class="ask"><label>Bits per weight<select id="bits"><option value="32">32</option><option value="8">8</option><option value="6">6</option><option value="5">5</option><option value="4" selected>4</option><option value="3">3</option><option value="2">2</option></select></label><label>Start with<input id="start-with" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="any letters"></label><button class="go" type="button">Make names</button></div>
@@ -36,15 +36,15 @@
 <p class="small told"></p></div>
 <noscript><p class="small">The model needs JavaScript to run.</p></noscript>
 <p>Nothing you type leaves the page. The model is a 281 KB file and about eighty lines of <a href="names.js">JavaScript</a>, with no libraries.</p>
-<h2>A very small education</h2>
+<h2>Training the model</h2>
 <p>The model has 70,336 numbers in it. It read 23,596 first names from a <a href="https://github.com/karpathy/makemore">public list</a>, one letter at a time, and learned to guess the next letter. Training took a little over six minutes on two ordinary processor cores.</p>
 <p>I gave it the same shape as the attention step on <a href="tpu.html">the chip I’m designing</a>: one head, 16 positions, 64 numbers for each. It’s a cheap place to try an idea before I try it there.</p>
-<h2>Rounding as forgetting</h2>
+<h2>Results with fewer bits</h2>
 <p>A model normally keeps each number in 32 bits. Most of that is a precision nobody asked for. Nietzsche thought forgetting was a strength, and that nobody could live without a little of it. So I took bits away and measured what went with them.</p>
 <p>The score is how surprised the model is by 2,949 real names it has never seen. Lower is better. Guessing blindly would score 3.30.</p>
 <div class="scroll"><table class="plain"><thead><tr><th scope="col">Bits</th><th scope="col">Size</th><th scope="col">Surprise</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">32</th><td>281 KB</td><td>2.034</td><td></td></tr><tr><th scope="row">8</th><td>88 KB</td><td>2.034</td><td>under 0.1%</td></tr><tr><th scope="row">6</th><td>71 KB</td><td>2.035</td><td>under 0.1%</td></tr><tr><th scope="row">5</th><td>63 KB</td><td>2.041</td><td>+0.4%</td></tr><tr><th scope="row">4</th><td>54 KB</td><td>2.067</td><td>+1.6%</td></tr><tr><th scope="row">3</th><td>46 KB</td><td>2.179</td><td>+7.1%</td></tr><tr><th scope="row">2</th><td>38 KB</td><td>2.741</td><td>+34.7%</td></tr></tbody></table></div>
 <p>At 8 bits it loses nothing I can measure. At 4 it’s 81% smaller and 1.6% worse, and you’d struggle to tell from the names. At 3 the names start to slur. At 2 it’s mostly noise with good manners.</p>
-<h2>The same model in ExecuTorch</h2>
+<h2>ExecuTorch benchmark</h2>
 <p>My own code proves very little about anyone else’s. So I exported the model to ExecuTorch, which is how PyTorch gets models onto phones and small boards, and ran it on the CPU through XNNPACK.</p>
 <pre><code>git clone --depth 1 --branch gh-pages \
   https://github.com/adityamourya-hub/adityamourya-hub
@@ -58,10 +58,10 @@ node bits.js</code></pre>
 <tr><th scope="row">4-bit</th><td>81 KB</td><td>2.070</td><td>0.08 to 0.11 ms</td></tr></tbody></table></div>
 <p>The scores agree with mine, which is a relief. The files are bigger because they carry the program as well as the numbers.</p>
 <p>The speeds are the interesting failure. I expected 4 bits to be faster. But the same file, run twice, changed by more than the files differ from each other, so I can’t say that it is. This was a shared cloud machine with two Xeon cores, and one run is over in about a tenth of a millisecond.</p>
-<h2>What I’d take from it</h2>
+<h2>Conclusions</h2>
 <p>Rounding saves space, and you can count on that anywhere. Whether it saves time depends on the chip, and on whether someone has written the code that uses the smaller numbers. On Arm’s Cortex-M that code exists, and <a href="https://github.com/pytorch/executorch/pull/26776">my ExecuTorch patch</a> is about reaching it.</p>
 <p>I’d start at 8 bits and go to 4 when memory runs out. This is one toy model on one machine. I haven’t tried a phone or an NPU yet, and I’d want to before saying anything louder. That’s why I’m building <a href="https://github.com/adityamourya-hub/pocketbench">PocketBench</a>.</p>
-<h2>What it’s good for</h2>
+<h2>Use cases</h2>
 <p>A model this size suits small jobs with no connection: the next letter on a tiny keyboard, a thousand village names for a game, a first guess in a form that nobody wants sent to a server. The method is useful for bigger models too. Round your own to 8 and 4 bits, score it on data it hasn’t seen, and you’ll know what you’re giving up before your users do.</p>
 <div class="links"><a href="https://github.com/adityamourya-hub/adityamourya-hub/tree/gh-pages/small-model">Training and benchmark code</a><a href="names.js">Browser code</a></div></article><div class="next">Related &nbsp;<a href="four-bits.html">Packing signed 4-bit weights</a></div>
 </main>
