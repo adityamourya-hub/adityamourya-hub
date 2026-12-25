@@ -1,6 +1,6 @@
 # Aditya Mourya
 
-I work on small models, small hardware and open-source AI you can run yourself. I am Final year undergrad in Electronics and Communication Engineering at NSUT, Delhi.
+I work on small models, small hardware and open-source AI you can run yourself. I am a Final year undergrad in Electronics and Communication Engineering at NSUT, Delhi.
 [Site](https://adityamourya-hub.github.io/adityamourya-hub/) · [CV](https://adityamourya-hub.github.io/adityamourya-hub/cv.html) · [LinkedIn](https://www.linkedin.com/in/aditya-mourya-665387215/) · [X](https://x.com/AdityaMouryax) · [Email](mailto:aditya.mourya.ug22@nsut.ac.in)
 
 ## Projects
