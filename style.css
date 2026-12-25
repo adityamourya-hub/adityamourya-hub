@@ -264,3 +264,11 @@ a[aria-current=location]{color:var(--accent)}
 .fig figcaption .k{font-weight:400;margin-left:12px;white-space:nowrap}
 .k:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px}
 @media(max-width:640px){.home section{margin-top:44px}.pes{gap:2px}.pes span{font-size:.6rem;border-width:1px}.bars{padding:14px}.bars div{grid-template-columns:1fr auto;gap:4px 10px}.bars .meter{grid-column:1/-1;grid-row:2}.die img{aspect-ratio:4/3}}
+
+/* Skills on the home and CV pages */
+.skills{list-style:none;padding:0;border-top:1px solid var(--line)}
+.skills li{display:grid;grid-template-columns:190px 1fr;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.skills h3{font-size:1.05rem;line-height:1.55}
+.skills p{margin:0;font-size:1.02rem;line-height:1.55}
+.skills .proof{margin-top:3px;font-size:.94rem;color:var(--muted)}
+@media(max-width:640px){.skills li{display:block;padding:12px 0}.skills p{font-size:1rem}}
